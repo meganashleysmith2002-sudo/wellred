@@ -240,7 +240,7 @@ textarea::placeholder,input::placeholder{color:rgba(107,84,74,.62)}
 .dash-mast .kick{margin-top:10px}
 .dash-mast .sub{display:flex;align-items:center;gap:9px}
 .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-@media (min-width:560px){.tiles{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:560px){.tiles{grid-template-columns:repeat(3,1fr)}}
 .tile{border:3px solid var(--ink);border-radius:4px 14px 14px 4px;background:var(--cream-2);
   padding:16px 16px 14px;box-shadow:4px 5px 0 rgba(42,23,18,.14)}
 .tile-n{font-family:'Archivo Black',sans-serif;font-size:2.1rem;line-height:1;
@@ -409,7 +409,7 @@ footer{border-top:0}
 
     h+='<div class="tiles">';
     [[t,t===1?"vote":"votes"],[fb.length,fb.length===1?"response":"responses"],
-     [emails,"emails"],[keen,"picnic reviews"]].forEach(function(s){
+     [emails,"emails"]].forEach(function(s){
       h+='<div class="tile"><div class="tile-n">'+s[0]+'</div><div class="tile-l">'+s[1]+"</div></div>";
     });
     h+="</div>";
