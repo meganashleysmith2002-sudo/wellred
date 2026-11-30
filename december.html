@@ -434,6 +434,8 @@ html.intro-on,html.intro-on body{overflow:hidden}
   display:flex;align-items:center;justify-content:center;transition:opacity .7s ease}
 .intro video{height:100%;width:100%;max-width:calc(100vh*9/16);object-fit:cover;display:block}
 .intro.out{opacity:0;pointer-events:none}
+.intro-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;align-items:center;gap:10px;font-family:'Archivo',sans-serif;font-weight:700;font-size:1.05rem;white-space:nowrap;color:#fff;background:var(--red);border:0;border-radius:8px;padding:16px 26px}
+.intro.ask .intro-play{display:inline-flex}
 .intro.gone{display:none}
 .intro-bar{position:absolute;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px}
 .intro-bar button{font-family:'Archivo Black',sans-serif;text-transform:uppercase;font-size:.74rem;letter-spacing:.05em;
@@ -479,7 +481,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
 </style>
 </head>
 <body>
-<div id="intro" class="intro"><video id="introvid" src="/december-intro.mp4" poster="/december-intro.jpg" muted playsinline preload="auto"></video><div class="intro-bar"><button type="button" id="introSound">Sound on</button><button type="button" class="skip" id="introSkip">Skip to the ballot</button></div></div>
+<div id="intro" class="intro"><video id="introvid" src="/december-intro.mp4" poster="/december-intro.jpg" muted playsinline preload="auto"></video><button type="button" class="intro-play" id="introPlay"><span>&#9654;</span>Tap to play</button><div class="intro-bar"><button type="button" id="introSound">Sound on</button><button type="button" class="skip" id="introSkip">Skip to the ballot</button></div></div>
 <div id="app"></div>
 <script>
 (function(){
@@ -829,17 +831,18 @@ html.intro-on,html.intro-on body{overflow:hidden}
   var root=document.documentElement;
   function close(){
     if(box.classList.contains("out")) return;
-    box.classList.add("out"); root.classList.remove("intro-on");
+    box.classList.add("out"); box.classList.remove("ask"); root.classList.remove("intro-on");
     setTimeout(function(){ box.classList.add("gone"); try{v.pause()}catch(e){} }, 720);
   }
   function open(){
     box.classList.remove("gone"); void box.offsetWidth; box.classList.remove("out");
     root.classList.add("intro-on"); window.scrollTo(0,0);
-    try{ v.currentTime=0; var p=v.play(); if(p&&p.catch) p.catch(close); }catch(e){ close(); }
+    try{ v.currentTime=0; var p=v.play(); if(p&&p.then) p.then(function(){box.classList.remove('ask')}).catch(function(){box.classList.add('ask')}); }catch(e){ box.classList.add('ask'); }
   }
   window.wrIntro=open;
   v.addEventListener("ended", close);
   v.addEventListener("error", close);
+  document.getElementById("introPlay").addEventListener("click", function(){ box.classList.remove("ask"); var p=v.play(); if(p&&p.catch) p.catch(close); });
   skip.addEventListener("click", close);
   snd.addEventListener("click", function(){ v.muted=!v.muted; snd.textContent=v.muted?"Sound on":"Sound off"; });
   if (/[?&]nointro\b/.test(location.search) || /^#feedback/.test(location.hash||"")) { box.classList.add("out","gone"); }
