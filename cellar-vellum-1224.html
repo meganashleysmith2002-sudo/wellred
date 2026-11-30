@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex">
 <title>The Count</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Shrikhand&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=Archivo+Black&family=Caveat:wght@600;700&display=swap');
 
 :root{
@@ -300,6 +301,44 @@ footer{margin-top:56px;padding-top:20px;border-top:3px solid var(--hair);
 }
 
 .dl.danger{border-color:#8c1c1c;color:#8c1c1c}
+
+/* ===== site look (Nov 2026 redesign) ===== */
+:root{--red:#8C1C1C;--red-deep:#5A1010;--blush:#F4C9D0;--cream:#FFF6EE;--cream-2:#fff;--ink:#2A1412;--ink-soft:#6E4B47;--stripe-a:#F9E3E7;--stripe-b:#F3D3DA}
+body{background-color:var(--stripe-a);background-image:repeating-linear-gradient(90deg,var(--stripe-a) 0 18px,var(--stripe-b) 18px 36px)}
+.wrap{max-width:860px}
+.dash-mast{background:var(--red);color:var(--cream);border-bottom:0;padding:34px 0 30px;margin-bottom:34px}
+.brand-sm{font-family:'Shrikhand',serif;text-transform:none;font-size:1.5rem;font-weight:400;color:var(--cream)}
+.brand-sm b{color:var(--blush)}
+.dash-mast .kick{font-family:'Archivo',sans-serif;font-weight:600;font-size:1rem;transform:none;color:var(--blush);margin-top:18px}
+.dash-mast h1{font-family:'Shrikhand',serif;font-weight:400;text-transform:none;letter-spacing:0;line-height:.98;color:var(--cream);font-size:clamp(2.6rem,8vw,4.4rem);margin-top:4px}
+.dash-mast h1 i{color:var(--blush)}
+.dash-mast .sub{color:#FBE7E1}
+.dot{background:var(--blush);box-shadow:0 0 10px 2px rgba(244,201,208,.6)}
+.tile{border:0;border-radius:16px;background:#fff;box-shadow:none}
+.tile:first-child{background:var(--red);color:var(--cream)}
+.tile:first-child .tile-n,.tile:first-child .tile-l{color:var(--cream)}
+.tile-n{font-family:'Shrikhand',serif;font-weight:400;color:var(--red);font-size:2.4rem}
+.tile-l{letter-spacing:0;text-transform:none;font-size:.9rem;font-weight:600;color:var(--ink-soft)}
+.sec-head h2{font-family:'Shrikhand',serif;font-weight:400;text-transform:none;letter-spacing:0;color:var(--red);font-size:2rem}
+.sec-line{display:none}
+.panel,.voice{border:0;border-radius:18px;background:#fff;box-shadow:none}
+.panel-t{font-family:'Archivo',sans-serif;font-weight:700;text-transform:none;font-size:1rem;color:var(--red)}
+.mbar{border:0;background:var(--stripe-b);height:10px}
+.mbar.big{height:14px}
+.mbar span{background:var(--red)}
+.race.lead .mbar span{background:var(--red)}
+.race-cov{border:0;border-radius:3px;box-shadow:0 6px 12px -6px rgba(42,20,18,.5)}
+.race-t{font-family:'Shrikhand',serif;font-weight:400;text-transform:none;letter-spacing:0;font-size:1.15rem}
+.race-star{font-family:'Archivo',sans-serif;font-weight:700;font-size:.85rem;color:var(--red);margin-left:8px;vertical-align:2px}
+.race-n{font-family:'Shrikhand',serif;font-weight:400;font-size:1.4rem}
+.voice .who{font-family:'Shrikhand',serif;font-size:1.3rem}
+.v-l{letter-spacing:0;text-transform:none;font-size:.8rem;font-weight:700;color:var(--red)}
+.dl{border:0;border-radius:8px;background:#fff;box-shadow:none;text-transform:none;letter-spacing:0;font-weight:600;padding:12px 18px}
+.dl:hover,.dl:active{transform:none;box-shadow:none;background:var(--cream)}
+.dl.danger{background:transparent;box-shadow:inset 0 0 0 2px var(--red);color:var(--red)}
+footer{border-top:0}
+.race-n small{font-family:'Archivo',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:0;color:var(--ink-soft)}
+.sec{margin-top:52px}
 </style>
 </head>
 <body>
