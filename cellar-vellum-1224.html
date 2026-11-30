@@ -428,19 +428,6 @@ footer{border-top:0}
     if(!t)h+='<p class="empty">No votes yet. The second someone taps, this moves.</p>';
     h+="</div></section>";
 
-    h+='<section class="sec"><div class="sec-head"><h2>Who&rsquo;s in the room</h2><span class="sec-line"></span></div>';
-    if(!fb.length){h+='<div class="panel"><p class="empty">Responses land here as they&rsquo;re sent. Nothing yet.</p></div>';}
-    else{
-      h+='<div class="bgrid">';
-      h+='<div class="panel"><h3 class="panel-t">Found us via</h3>'+tallyRows(countBy(fb,"found"),fb.length)+"</div>";
-      h+='<div class="panel"><h3 class="panel-t">Age range</h3>'+tallyRows(countBy(fb,"age",AGES),fb.length)+"</div>";
-      h+='<div class="panel"><h3 class="panel-t">Next activity</h3>'+tallyRows(countBy(fb,"nextact",NEXTACT),fb.length)+"</div>";
-      h+='<div class="panel"><h3 class="panel-t">Best day and time</h3>'+tallyRows(countBy(fb,"daytime",DAYTIME),fb.length)+"</div>";
-      h+='<div class="panel"><h3 class="panel-t">Free meetup pick</h3>'+tallyRows(countBy(fb,"freeevent",FREEEV),fb.length)+"</div>";
-      h+="</div>";
-    }
-    h+="</section>";
-
     h+='<section class="sec"><div class="sec-head"><h2>In their words</h2><span class="sec-line"></span></div>';
     if(!fb.length){h+='<div class="panel"><p class="empty">Names, emails, and what people voted for show up here.</p></div>';}
     else{
