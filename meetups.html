@@ -285,6 +285,25 @@ html:not(.xmas) .join .art .plain{display:block;font-family:var(--display);font-
 .detail dt{font-weight:700}
 .detail dd{margin:0}
 @media(max-width:820px){.two,.feature,.callout,.tiles.two-up{grid-template-columns:1fr}.hero .cover-out{width:min(220px,70%)}}
+.party{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,48px);align-items:start}
+.party .lab{font-weight:600;color:var(--ink)}
+.party h2{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1;color:var(--red);margin:6px 0 16px}
+.party .when{font-size:1.15rem;font-weight:600;color:var(--ink)}
+.party p{margin-top:12px}
+.party .rule{background:var(--blush-2);border-radius:12px;padding:14px 16px;color:var(--ink)}
+.signup{background:#fff;border-radius:18px;padding:clamp(22px,4vw,36px);box-shadow:0 18px 40px -28px rgba(78,18,16,.55)}
+.signup h3{font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,3vw,2.2rem);line-height:1.05;color:var(--red)}
+.signup form{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.signup label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.9rem;color:var(--ink)}
+.signup label span{font-weight:400;color:var(--ink-soft)}
+.signup input{font:inherit;font-size:17px;color:var(--ink);background:var(--cream);border:1.5px solid var(--blush);border-radius:10px;padding:.7em .85em;width:100%}
+.signup input:focus{outline:none;border-color:var(--red)}
+.signup .btn{align-self:flex-start}
+.signup .err{color:var(--red);font-weight:600;margin:0}
+.signup .err:empty{display:none}
+.signup .left{font-size:.9rem;color:var(--ink-soft);margin:0}
+.signup .done p{margin-top:10px}
+@media(max-width:820px){.party{grid-template-columns:1fr}.signup .btn{align-self:stretch;justify-content:center}}
 </style>
 </head>
 <body>
@@ -328,16 +347,40 @@ html:not(.xmas) .join .art .plain{display:block;font-family:var(--display);font-
 </div>
 
 
-<section class="sec">
-  <div class="wrap">
-    <div class="callout rise">
-      <div>
-        <span class="lab" style="font-weight:600;color:var(--ink)">December meetup</span>
-        <h3>Coming soon</h3>
-        <p>We're reading The Driver's Seat by Muriel Spark. November and December are more lowkey since so many people travel for the holidays, so December details are coming soon. Follow <a href="https://www.instagram.com/thewellredclub" target="_blank" rel="noopener" style="color:var(--red);font-weight:700">@thewellredclub</a> to hear first.</p>
-        <p class="fine">Our last one was a beach picnic on November 29. <a href="/partners">See all our past meetups</a>.</p>
+<section class="sec" id="holiday">
+  <div class="wrap party">
+    <div class="rise">
+      <span class="lab">December meetup</span>
+      <h2>Holiday party</h2>
+      <p class="when">Sunday, December 20, 2 to 5 PM</p>
+      <p>November and December are more lowkey since so many people travel for the holidays, so this month we're keeping it simple: a holiday party at a member's home. We'll hang out and talk about The Driver's Seat.</p>
+      <p class="rule"><b>Bring a new kids' book to get in.</b> We're working with a local literacy foundation this season, and every book goes to kids in South Florida.</p>
+      <p>There are only 20 spots. Since the party is at someone's home, the address isn't posted anywhere. Sign up and we'll text it to you.</p>
+      <p class="fine">Our last meetup was a beach picnic on November 29. <a href="/partners">See all our past meetups</a>.</p>
+      <div class="acts"><a class="btn red" href="#signup">Save your spot</a><a class="btn line" href="pick.html">See the pick</a></div>
+    </div>
+    <div class="signup rise" id="signup">
+      <div id="hpForm">
+        <h3>Save your spot</h3>
+        <p class="left" id="hpLeft" style="margin-top:6px">20 spots</p>
+        <form id="hpF" novalidate>
+          <label>Full name<input name="name" autocomplete="name" required placeholder="First and last"></label>
+          <label>Phone <span>We'll text you the address</span><input name="phone" type="tel" autocomplete="tel" required placeholder="(954) 555-0123"></label>
+          <label>Email <span>Optional, for a confirmation</span><input name="email" type="email" autocomplete="email" placeholder="you@email.com"></label>
+          <label>The book you're bringing <span>Optional</span><input name="book" placeholder="Title, or just the age group"></label>
+          <p class="err" id="hpErr" role="alert"></p>
+          <button class="btn red" type="submit" id="hpBtn">Save my spot</button>
+        </form>
       </div>
-      <div class="acts" style="margin:0"><a class="btn red" href="pick.html">See the pick</a></div>
+      <div class="done" id="hpDone" hidden>
+        <h3>You're on the list</h3>
+        <p>We'll text you the address before December 20. Don't forget your kids' book.</p>
+        <p>If your plans change, text Meg at <a href="sms:+19548063579" style="color:var(--red)">954-806-3579</a> so someone else can have your spot.</p>
+      </div>
+      <div class="done" id="hpFull" hidden>
+        <h3>All 20 spots are taken</h3>
+        <p>Follow <a href="https://www.instagram.com/thewellredclub" target="_blank" rel="noopener" style="color:var(--red)">@thewellredclub</a> in case a spot opens up, and for our January meetup.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -404,6 +447,36 @@ html:not(.xmas) .join .art .plain{display:block;font-family:var(--display);font-
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)closeNL()});
 }
 
+</script>
+<script>
+(function(){
+  var API='/api/holiday', LS='wellred-holiday-1220';
+  var f=document.getElementById('hpF'), err=document.getElementById('hpErr'), btn=document.getElementById('hpBtn');
+  function show(id){['hpForm','hpDone','hpFull'].forEach(function(x){document.getElementById(x).hidden=(x!==id)})}
+  function setLeft(n){document.getElementById('hpLeft').textContent = n===1?'1 spot left':n+' spots left'}
+  try{ if(localStorage.getItem(LS)) show('hpDone'); }catch(e){}
+  fetch(API).then(function(r){return r.json()}).then(function(d){
+    if(typeof d.left!=='number') return;
+    setLeft(d.left);
+    var mine=false; try{mine=!!localStorage.getItem(LS)}catch(e){}
+    if(!mine && (d.left<=0 || d.closed)) show('hpFull');
+  }).catch(function(){});
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); err.textContent='';
+    var d={action:'join',name:f.name.value.trim(),phone:f.phone.value.trim(),email:f.email.value.trim(),book:f.book.value.trim()};
+    if(d.name.split(/\s+/).length<2){err.textContent='Please add your first and last name.';return}
+    if(d.phone.replace(/\D/g,'').length<10){err.textContent='Please add a phone number we can text.';return}
+    btn.disabled=true; btn.textContent='Saving...';
+    fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){return [r.status,j]})}).then(function(x){
+      var st=x[0], j=x[1];
+      if(j.ok){ try{localStorage.setItem(LS,j.id)}catch(e){} show('hpDone'); if(window.fbq) try{fbq('track','Lead')}catch(e){} return; }
+      btn.disabled=false; btn.textContent='Save my spot';
+      if(st===409){show('hpFull');return}
+      if(st===403){err.textContent='Sign-ups are closed.';return}
+      err.textContent = j.error==='email'?'That email doesn\'t look right.':j.error==='phone'?'Please add a phone number we can text.':j.error==='name'?'Please add your first and last name.':'Something went wrong. Try again or text Meg at 954-806-3579.';
+    }).catch(function(){btn.disabled=false; btn.textContent='Save my spot'; err.textContent='Something went wrong. Try again or text Meg at 954-806-3579.';});
+  });
+})();
 </script>
 </body>
 </html>

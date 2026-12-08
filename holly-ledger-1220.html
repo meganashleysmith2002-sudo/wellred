@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Holiday Party List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#8C1C1C;--red-deep:#5A1010;--blush:#F4C9D0;--blush-2:#F9E3E7;--cream:#FFF6EE;--ink:#2A1412;--ink-soft:#6E4B47;--green:#355230}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font:16px/1.5 'Archivo',system-ui,sans-serif;padding:24px 16px 60px}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-family:'Shrikhand',Georgia,serif;font-weight:400;color:var(--red);font-size:clamp(2rem,6vw,2.8rem);line-height:1}
+.sub{color:var(--ink-soft);margin-top:8px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.stat{background:#fff;border-radius:12px;padding:12px 16px;min-width:120px}
+.stat b{display:block;font-family:'Shrikhand',Georgia,serif;font-weight:400;font-size:1.8rem;color:var(--red);line-height:1.1}
+.stat span{font-size:.85rem;color:var(--ink-soft)}
+.addr{background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:18px}
+.addr label{font-weight:600;font-size:.9rem;display:block;margin-bottom:6px}
+.addr textarea{width:100%;font:inherit;border:1.5px solid var(--blush);border-radius:10px;padding:10px;min-height:70px;background:var(--cream)}
+.addr p{font-size:.85rem;color:var(--ink-soft);margin-top:6px}
+.card{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px;border-left:6px solid var(--blush)}
+.card.texted{border-left-color:var(--green)}
+.card.removed{opacity:.5}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.name{font-weight:600;font-size:1.1rem}
+.when{font-size:.8rem;color:var(--ink-soft)}
+.meta{margin-top:4px;font-size:.95rem}
+.meta a{color:var(--red)}
+.note{margin-top:6px;font-size:.9rem;background:var(--blush-2);border-radius:8px;padding:6px 10px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{font:inherit;font-weight:600;font-size:.9rem;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;background:var(--red);color:var(--cream);text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
+.btn.green{background:var(--green)}
+.empty{background:#fff;border-radius:12px;padding:18px;color:var(--ink-soft)}
+.sec{font-weight:600;color:var(--ink-soft);margin:22px 0 8px;font-size:.9rem;text-transform:uppercase;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Holiday party list</h1>
+  <p class="sub">Sunday, December 20, 2 to 5 PM. Hosts only, don't share this link. Tap "Text address" to send someone the address, then mark them as texted.</p>
+  <div class="stats">
+    <div class="stat"><b id="sIn">0</b><span>signed up</span></div>
+    <div class="stat"><b id="sLeft">0</b><span>spots left</span></div>
+    <div class="stat"><b id="sTexted">0</b><span>texted the address</span></div>
+  </div>
+  <div class="addr">
+    <label for="addr">Address to text (saved on this phone only)</label>
+    <textarea id="addr" placeholder="Paste Joey's address here once"></textarea>
+    <p>It's only stored in this browser, never on the website. The "Text address" buttons put it in the message for you.</p>
+  </div>
+  <div id="list"><p class="empty">Loading...</p></div>
+</div>
+<script>
+var API='/api/holiday';
+var KEY=''; try{KEY=localStorage.getItem('wr-host-key')||''}catch(e){}
+var ADDR_LS='wr-holiday-addr';
+var addr=document.getElementById('addr');
+try{addr.value=localStorage.getItem(ADDR_LS)||''}catch(e){}
+addr.addEventListener('input',function(){try{localStorage.setItem(ADDR_LS,addr.value)}catch(e){} render()});
+var DATA=null;
+function esc(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function first(n){return (String(n||'').trim().split(/\s+/)[0])||'there'}
+function askKey(msg){var k=window.prompt(msg||'Host passcode'); if(!k) return false; KEY=k.trim(); try{localStorage.setItem('wr-host-key',KEY)}catch(e){} return true}
+function smsLink(s){
+  var digits=s.phone.replace(/\D/g,''); if(digits.length===10) digits='1'+digits;
+  var a=addr.value.trim();
+  var msg='Hi '+first(s.name)+'! It\'s Meg from WellRed. You\'re on the list for the holiday party this Sunday, December 20, 2 to 5 PM.'+(a?' The address is '+a+'.':' The address is ')+' Don\'t forget your kids\' book! Can\'t wait to see you.';
+  return 'sms:+'+digits+'?&body='+encodeURIComponent(msg);
+}
+function card(s){
+  var c='card'+(s.textedAt?' texted':'')+(s.removed?' removed':'');
+  var h='<div class="'+c+'"><div class="top"><div class="name">'+esc(s.name)+'</div><div class="when">'+new Date(s.t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'</div></div>';
+  h+='<div class="meta"><a href="tel:'+esc(s.phone)+'">'+esc(s.phone)+'</a>'+(s.email?' &middot; '+esc(s.email):'')+'</div>';
+  h+='<div class="meta">Book: '+(s.book?esc(s.book):'<span style="color:var(--ink-soft)">not given</span>')+'</div>';
+  if(s.note) h+='<div class="note">'+esc(s.note)+'</div>';
+  h+='<div class="acts">';
+  if(!s.removed){
+    h+='<a class="btn" href="'+smsLink(s)+'">Text address</a>';
+    h+='<button class="btn '+(s.textedAt?'green':'ghost')+'" onclick="act(\'texted\',\''+s.id+'\',{texted:'+(!s.textedAt)+'})">'+(s.textedAt?'Texted &#10003;':'Mark as texted')+'</button>';
+    h+='<button class="btn ghost" onclick="noteFor(\''+s.id+'\')">Note</button>';
+    h+='<button class="btn ghost" onclick="if(confirm(\'Take '+esc(first(s.name))+' off the list? Their spot opens back up.\'))act(\'remove\',\''+s.id+'\')">Remove</button>';
+  } else {
+    h+='<button class="btn ghost" onclick="act(\'restore\',\''+s.id+'\')">Put back on the list</button>';
+  }
+  return h+'</div></div>';
+}
+function render(){
+  if(!DATA) return;
+  var on=DATA.spots.filter(function(s){return !s.removed}), off=DATA.spots.filter(function(s){return s.removed});
+  document.getElementById('sIn').textContent=on.length;
+  document.getElementById('sLeft').textContent=DATA.left;
+  document.getElementById('sTexted').textContent=on.filter(function(s){return s.textedAt}).length;
+  var h=on.length?on.map(card).join(''):'<p class="empty">No sign-ups yet. Meg and Kaitlyn\'s two spots are already counted, so '+DATA.left+' are open.</p>';
+  if(off.length) h+='<p class="sec">Removed</p>'+off.map(card).join('');
+  document.getElementById('list').innerHTML=h;
+}
+function load(){
+  if(!KEY && !askKey()){document.getElementById('list').innerHTML='<p class="empty">Enter the host passcode to see the list. <button class="btn ghost" onclick="askKey()&&load()">Enter passcode</button></p>';return}
+  fetch(API+'?key='+encodeURIComponent(KEY)+'&_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+    if(j&&j.error==='nope'||!j.spots){KEY='';try{localStorage.removeItem('wr-host-key')}catch(e){} document.getElementById('list').innerHTML='<p class="empty">That passcode didn\'t work. <button class="btn ghost" onclick="askKey()&&load()">Try again</button></p>';return}
+    DATA=j; render();
+  });
+}
+function act(action,id,extra){
+  var b={action:action,id:id,key:KEY}; for(var k in (extra||{})) b[k]=extra[k];
+  fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()}).then(function(){load()});
+}
+function noteFor(id){var s=DATA.spots.find(function(x){return x.id===id}); var n=window.prompt('Note',s&&s.note||''); if(n!==null) act('note',id,{note:n})}
+load(); setInterval(load,30000);
+</script>
+</body>
+</html>
