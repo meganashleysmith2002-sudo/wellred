@@ -72,14 +72,61 @@ const allTimeGenres = (list) => {
   return { genres, total };
 };
 
+// Every finished book, with its genres, from the public "Finished" shelf. Ratings come from the yearly stats.
+const SKIP_GENRES = /^(fiction|non-?fiction)$/i;
+const finishedShelf = async (id) => {
+  const lists = await getJSON(API.replace('/api/', '/api/v2/') + id + '/book_lists/');
+  const fin = (lists.results || []).find((l) => l.system_type === 'finished');
+  if (!fin) return [];
+  let url = API.replace('/api/', '/api/v2/') + id + '/book_lists/' + fin.id + '/books/?limit=100';
+  const out = [];
+  for (let n = 0; url && n < 10; n++) {
+    const page = await getJSON(url);
+    out.push(...(page.results || []));
+    url = page.next;
+  }
+  return out;
+};
+const ratingMap = (list) => {
+  const m = {};
+  for (const y of list) for (const r of (y.ratings && y.ratings.results) || []) for (const b of r.books || []) m[b.id] = Number(r.rating);
+  return m;
+};
+const buildLibrary = (rows, ratings) => {
+  const seen = new Set();
+  const lib = [];
+  for (const row of rows) {
+    const b = row.book || {};
+    if (!b.id || seen.has(b.id)) continue;
+    seen.add(b.id);
+    lib.push({
+      id: b.id,
+      t: b.title || '',
+      a: ((b.authors || [])[0] || {}).name || '',
+      img: (b.cover_image_small || b.cover_image || '').replace(/\?w=\d+$/, '') + '?w=300',
+      url: b.url || null,
+      g: (b.genres || []).map((g) => g.name).filter((n) => n && !SKIP_GENRES.test(n)),
+      d: b.finished_reading_at ? String(b.finished_reading_at).slice(0, 10) : null,
+      r: ratings[b.id] || null,
+    });
+  }
+  return lib;
+};
+const genreTally = (lib) => {
+  const m = new Map();
+  for (const b of lib) for (const g of b.g) m.set(g, (m.get(g) || 0) + 1);
+  return [...m.entries()].sort((a, b) => b[1] - a[1]).map(([name, count]) => ({ name, count }));
+};
+
 export default async function handler(req, res) {
   const year = new Date().getFullYear();
   try {
     const people = await Promise.all(
       PEOPLE.map(async (p) => {
-        const [list, top] = await Promise.all([
+        const [list, top, shelf] = await Promise.all([
           getJSON(API + p.id + '/stats/'),
           getJSON(API + p.id + '/top_rated_books?min=4').catch(() => []),
+          finishedShelf(p.id).catch(() => []),
         ]);
         const sorted = [...list].sort((a, b) => b.year - a.year);
         const y = list.find((x) => x.year === year) || sorted[0];
@@ -90,7 +137,12 @@ export default async function handler(req, res) {
           .sort((a, b) => b.rating - a.rating || a.i - b.i)
           .slice(0, 15)
           .map(({ i, ...t }) => t);
-        return { ...pickYear(y, p), year: y.year, allGenres: all.genres, allTotal: all.total, years: list.length, topRated };
+        const library = buildLibrary(shelf, ratingMap(list));
+        const tally = library.length ? genreTally(library) : all.genres;
+        return {
+          ...pickYear(y, p), year: y.year, years: list.length, topRated, library,
+          allGenres: tally.slice(0, 5), genreList: tally.slice(0, 14), allTotal: library.length || all.total,
+        };
       }),
     );
     res.setHeader('Cache-Control', 's-maxage=21600, stale-while-revalidate=86400');
