@@ -1,4 +1,4 @@
-// Sign-up list for the WellRed holiday party, Sunday Dec 20, 2 to 5 PM, at a member's home.
+// Sign-up list for the WellRed holiday dinner party, Saturday Jan 2 2027, 6 to 9 PM, at a member's home.
 // Free. To get in, everyone brings a new kids' book for a local literacy foundation.
 // The address is never public: hosts text it to people on the list.
 // POST /api/holiday {action:'join', name, phone, email?, book?}   -> {ok, id, left}
@@ -13,7 +13,7 @@ const SECRET = process.env.HOST_KEY || '';
 const CAP = 20;
 // Meg and Kaitlyn's own seats, counted as taken.
 const RESERVED = 2;
-const CLOSES = Date.parse('2026-12-20T14:00:00-05:00');
+const CLOSES = Date.parse('2027-01-02T18:00:00-05:00');
 
 async function pushAlert(title, message) {
   const topic = (process.env.NTFY_TOPIC || '').trim();
@@ -40,12 +40,12 @@ const first = (n) => {
 function guestEmail(s) {
   const text = `Hi ${first(s.name)},
 
-You're on the list for the WellRed holiday party.
+You're on the list for the WellRed holiday dinner party.
 
-Sunday, December 20, 2 to 5 PM
-The party is at a member's home, so we'll text you the address before the 20th.
+Saturday, January 2, 6 to 9 PM
+The party is at a member's home, so we'll text you the address before January 2.
 
-Bring a new kids' book. We're working with a local literacy foundation this season, and every book goes to kids in South Florida.
+Dinner is on us, Meg is cooking. Just bring a new kids' book. We're working with a local literacy foundation this season, and every book goes to kids in South Florida.
 
 If your plans change, just text Meg at 954-806-3579 so someone else can have your spot.
 
@@ -58,13 +58,13 @@ wellred.club`;
 <tr><td style="padding:28px 28px 8px;font-family:Georgia,'Times New Roman',serif">
 <p style="margin:0 0 18px;font-size:22px;font-weight:bold;color:#241412">Well<span style="color:#8C1C1C">Red</span></p>
 <p style="${P}">Hi ${esc(first(s.name))},</p>
-<p style="${P}">You're on the list for the WellRed holiday party.</p>
-<p style="${P};background:#F3DCD7;border-radius:12px;padding:14px 16px"><b>Sunday, December 20, 2 to 5 PM</b><br>The party is at a member's home, so we'll text you the address before the 20th.</p>
-<p style="${P}">Bring a new kids' book. We're working with a local literacy foundation this season, and every book goes to kids in South Florida.</p>
+<p style="${P}">You're on the list for the WellRed holiday dinner party.</p>
+<p style="${P};background:#F3DCD7;border-radius:12px;padding:14px 16px"><b>Saturday, January 2, 6 to 9 PM</b><br>The party is at a member's home, so we'll text you the address before January 2.</p>
+<p style="${P}">Dinner is on us, Meg is cooking. Just bring a new kids' book. We're working with a local literacy foundation this season, and every book goes to kids in South Florida.</p>
 <p style="${P}">If your plans change, just text Meg at 954-806-3579 so someone else can have your spot.</p>
 <p style="margin:0 0 24px;font-size:16px;color:#241412">Kaitlyn &amp; Meg<br><a href="https://wellred.club" style="color:#8C1C1C">wellred.club</a></p>
 </td></tr></table></td></tr></table></body></html>`;
-  return { to: s.email, subject: "You're on the list for the WellRed holiday party", text, html };
+  return { to: s.email, subject: "You're on the list for the WellRed holiday dinner party", text, html };
 }
 
 function hostEmail(s, left) {
