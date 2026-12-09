@@ -385,7 +385,46 @@ a.bk:focus-visible{outline:2px solid var(--fz-pink);outline-offset:6px;border-ra
 .fc-arrows button{transition:background .2s,transform .2s}
 .fc-arrows button:not(:disabled):hover{transform:scale(1.08)}
 @media(prefers-reduced-motion:reduce){.fc,a.bk,.gtrack i,.mo i,.dn circle{transition:none!important}.fc,a.bk{opacity:1;transform:none}}
+/* library */
+.lib .fc-top{align-items:flex-end;flex-wrap:wrap}
+.lib-q{flex:1 1 220px;max-width:300px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.22);border-radius:999px;color:#fff;font:inherit;font-size:.95rem;padding:10px 16px}
+.lib-q::placeholder{color:rgba(255,255,255,.55)}
+.lib-q:focus{outline:none;border-color:var(--fz-pink);background:rgba(255,255,255,.12)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*clamp(22px,3vw,32px)) 6px;padding:2px clamp(22px,3vw,32px) 8px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:999px;padding:7px 14px;font:600 .85rem var(--text);cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s;white-space:nowrap}
+.chip b{font-weight:600;opacity:.6;margin-left:5px}
+.chip:hover{border-color:#fff;transform:translateY(-1px)}
+.chip.on{background:var(--fz-pink);border-color:var(--fz-pink);color:#2A1412}
+.chip.on b{opacity:.75}
+.chip.sep{border:0;padding:0 2px;cursor:default;opacity:.35;pointer-events:none}
+.lib-st{display:flex;align-items:center;gap:12px;min-height:30px;margin:6px 0 16px;font-size:.95rem;color:rgba(255,255,255,.75)}
+.lib-st strong{font-family:var(--fz-serif);font-weight:400;font-size:1.5rem;color:var(--fz-pink)}
+.lib-st button{background:none;border:0;color:#fff;text-decoration:underline;text-underline-offset:3px;font:inherit;cursor:pointer;padding:0}
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:22px 16px}
+.lb{color:#fff;text-decoration:none;display:block;min-width:0;animation:lbIn .45s cubic-bezier(.2,.8,.25,1) both;animation-delay:calc(var(--i,0) * 22ms)}
+@keyframes lbIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.lb .cv{position:relative;padding-bottom:12px;transition:transform .35s cubic-bezier(.2,.8,.25,1)}
+.lb .cv img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:5px;background:var(--fz-bg2);transition:box-shadow .35s}
+.lb .pill{left:6px;font-size:.75rem;padding:2px 8px 2px 2px}
+.lb .pill img{width:18px;height:18px}
+.lb b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.82rem;font-weight:600;line-height:1.25;margin-top:8px;transition:color .2s}
+.lb span.au{display:block;font-size:.78rem;color:rgba(255,255,255,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+@media(hover:hover){.lb:hover .cv{transform:translateY(-8px) rotate(-1.5deg)}.lb:hover .cv img{box-shadow:0 18px 24px -12px rgba(0,0,0,.75)}.lb:hover b{color:var(--fz-pink)}}
+.lib-more{display:block;margin:26px auto 0;background:#fff;color:var(--fz-bg);border:0;border-radius:999px;padding:12px 26px;font:700 .95rem var(--text);cursor:pointer;transition:transform .2s}
+.lib-more:hover{transform:translateY(-2px)}
+.lib-more[hidden]{display:none}
+.lib-none{color:rgba(255,255,255,.7);padding:20px 0}
+.dn li,.dn circle,.mo div,.gf [data-go],.fc-link{cursor:pointer}
+.dn li:hover span{text-decoration:underline;text-underline-offset:3px}
+.mo div:hover i{background:#fff}
+.gf [data-go]:hover b{color:#fff}
+.fc-link{background:none;border:0;color:var(--fz-pink);font:600 .9rem var(--text);text-decoration:underline;text-underline-offset:4px;padding:0;margin-top:14px}
+.fc-link:hover{color:#fff}
+.dn .more{margin-top:14px}
+@media(prefers-reduced-motion:reduce){.lb{animation:none}}
 @media(max-width:900px){.fz-row{grid-template-columns:1fr}}
+@media(max-width:520px){.lg{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px}.lib-q{max-width:none}}
 @media(max-width:520px){.dn{grid-template-columns:1fr;justify-items:center}.dn ul{width:100%}.fc-arrows{display:none}}
 </style>
 <style id="pro">
@@ -419,6 +458,15 @@ html.pro .who .selfie{border-radius:12px}
 html.pro #join{margin-top:clamp(48px,7vw,84px)}
 html.pro footer{margin-top:clamp(48px,7vw,84px)}
 </style>
+<style id="mnav">
+@media(max-width:700px){
+  nav.top .wrap{flex-wrap:nowrap;justify-content:space-between;gap:10px;padding:10px 14px}
+  nav.top .badge{width:38px;height:38px}
+  nav.top .links{flex:1;min-width:0;margin:0;flex-wrap:nowrap;justify-content:space-between;gap:0 2vw;max-width:440px}
+  nav.top .links a{flex:none;font-size:min(3.35vw,.98rem);white-space:nowrap;letter-spacing:-.005em}
+  nav.top .links a[href="index.html"]{display:none}
+}
+</style>
 </head>
 <body>
 
@@ -427,7 +475,7 @@ html.pro footer{margin-top:clamp(48px,7vw,84px)}
 <nav class="top" aria-label="Main">
   <div class="wrap">
     <a class="badge" href="index.html" aria-label="WellRed home"><img src="img/logo.png" alt="WellRed logo"></a>
-    <div class="links">
+    <div class="links" id="navLinks">
       <a href="index.html">Home</a>
       <a href="pick.html">The Pick</a>
       <a href="meetups.html">Meetups</a>
@@ -535,24 +583,25 @@ html.pro footer{margin-top:clamp(48px,7vw,84px)}
   function block(p,year){
     var h='';
     if(p.topRated&&p.topRated.length){
-      h+='<article class="fc"><div class="fc-top"><div><span class="fc-k">'+esc(poss(p.name))+'</span><h2>Top Rated Books</h2></div><div class="fc-arrows"><button type="button" data-dir="-1" aria-label="Previous books">&#8592;</button><button type="button" data-dir="1" aria-label="More books">&#8594;</button></div></div><div class="car" tabindex="0" aria-label="'+esc(poss(p.name))+' top rated books">'+books(p)+'</div></article>';
+      h+='<article class="fc"><div class="fc-top"><div><span class="fc-k">'+esc(poss(p.name))+'</span><h2>Top Rated Books</h2></div><div class="fc-arrows"><button type="button" data-dir="-1" aria-label="Previous books">&#8592;</button><button type="button" data-dir="1" aria-label="More books">&#8594;</button></div></div><div class="car" tabindex="0" aria-label="'+esc(poss(p.name))+' top rated books">'+books(p)+'</div>'+(p.library&&p.library.length?'<button type="button" class="fc-link" data-go="five">See every 5 star book &#8595;</button>':'')+'</article>';
     }
     h+='<div class="fz-row">';
     var gs=p.allGenres||[];
     if(gs.length){
-      h+='<article class="fc"><div class="fc-top"><div><span class="fc-k">Most read</span><h3>Genres</h3></div></div><div class="dn">'+donut(gs)+'<ul>'+gs.map(function(g,i){return '<li data-g="'+i+'"><i style="background:'+COLORS[i%5]+'"></i><span>'+esc(g.name)+'</span><b>'+g.count+'</b></li>'}).join('')+'</ul></div><p class="fc-foot">All time on Fable'+(p.allTotal?', '+p.allTotal+' books finished':'')+'</p></article>';
+      h+='<article class="fc"><div class="fc-top"><div><span class="fc-k">Most read</span><h3>Genres</h3></div></div><div class="dn">'+donut(gs)+'<ul>'+gs.map(function(g,i){return '<li data-g="'+i+'"><i style="background:'+COLORS[i%5]+'"></i><span>'+esc(g.name)+'</span><b>'+g.count+'</b></li>'}).join('')+'</ul></div><p class="fc-foot">All time on Fable'+(p.allTotal?', '+p.allTotal+' books finished':'')+'. '+(p.library&&p.library.length?'Tap a genre to see the books.':'')+'</p></article>';
     }
     var pct=p.goal?Math.min(100,Math.round(p.books/p.goal*100)):0;
     h+='<article class="fc"><div class="fc-top"><div><span class="fc-k">In '+year+'</span><h3>Reading Goal</h3></div></div><div class="gl"><strong data-n="'+p.books+'">'+p.books+'</strong><span>'+(p.goal?(p.books>=p.goal?'books, past a '+p.goal+' book goal':'of '+p.goal+' books'):'books read')+'</span></div>'+(p.goal?'<div class="gtrack" role="img" aria-label="'+pct+'% of reading goal"><i style="--w:'+pct+'%"></i></div>':'');
     if(p.months&&p.months.length){
       var mx=Math.max.apply(null,p.months.map(function(m){return m.count}).concat([1]));
-      h+='<div class="mo" role="img" aria-label="Books finished each month">'+p.months.map(function(m,i){return '<div title="'+esc(m.month)+': '+m.count+'"><i style="--i:'+i+';--h:'+Math.max(2,Math.round(m.count/mx*56))+'px"></i><span>'+esc(m.month.charAt(0))+'</span></div>'}).join('')+'</div>';
+      h+='<div class="mo" role="img" aria-label="Books finished each month">'+p.months.map(function(m,i){return '<div data-m="'+(i+1)+'" title="'+esc(m.month)+': '+m.count+(p.library&&p.library.length?' (tap to see them)':'')+'"><i style="--i:'+i+';--h:'+Math.max(2,Math.round(m.count/mx*56))+'px"></i><span>'+esc(m.month.charAt(0))+'</span></div>'}).join('')+'</div>';
     }
     var f=[];
-    if(p.avg)f.push('<div><b>'+(Math.round(p.avg*10)/10).toFixed(1)+'</b><span>average rating</span></div>');
+    if(p.avg)f.push('<div data-go="rated"><b>'+(Math.round(p.avg*10)/10).toFixed(1)+'</b><span>average rating</span></div>');
     if(p.bestStreak>1)f.push('<div><b>'+p.bestStreak+'</b><span>day reading streak</span></div>');
     if(f.length)h+='<div class="gf">'+f.join('')+'</div>';
     h+='</article></div>';
+    if(p.library&&p.library.length)h+='<article class="fc lib" id="lib-'+p.key+'"><div class="fc-top"><div><span class="fc-k">'+esc(poss(p.name))+'</span><h3>Library</h3></div><input class="lib-q" type="search" placeholder="Search '+p.library.length+' books" aria-label="Search '+esc(poss(p.name))+' books"></div><div class="chips" role="toolbar" aria-label="Filter books"></div><div class="lib-st" aria-live="polite"></div><div class="lg"></div><button type="button" class="lib-more" hidden></button></article>';
     h+='<a class="fz-go" href="'+esc(p.url)+'" target="_blank" rel="noopener">Follow '+esc(p.name)+' on Fable &#8594;</a>';
     return h;
   }
@@ -579,8 +628,86 @@ html.pro footer{margin-top:clamp(48px,7vw,84px)}
       dn.querySelectorAll('[data-g]').forEach(function(x){x.addEventListener('mouseenter',function(){on(x.dataset.g)});x.addEventListener('mouseleave',off)});
     });
   }
+  var MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function library(el,p,year){
+    var card=el.querySelector('.lib'); if(!card)return null;
+    var lib=p.library, st={genre:null,year:null,month:null,stars:0,q:'',all:false};
+    var years={}; lib.forEach(function(b){if(b.d){var y=b.d.slice(0,4);years[y]=(years[y]||0)+1}});
+    var ys=Object.keys(years).sort().reverse();
+    var chips=card.querySelector('.chips'),grid=card.querySelector('.lg'),stat=card.querySelector('.lib-st'),more=card.querySelector('.lib-more'),q=card.querySelector('.lib-q');
+    var five=lib.filter(function(b){return b.r===5}).length;
+    function chipsHtml(){
+      var c='<button type="button" class="chip'+(!st.genre&&!st.year&&!st.month&&!st.stars?' on':'')+'" data-c="all">All<b>'+lib.length+'</b></button>';
+      c+=(p.genreList||[]).slice(0,10).map(function(g){return '<button type="button" class="chip'+(st.genre===g.name?' on':'')+'" data-c="g" data-v="'+esc(g.name)+'">'+esc(g.name)+'<b>'+g.count+'</b></button>'}).join('');
+      c+='<span class="chip sep">|</span>'+ys.map(function(y){return '<button type="button" class="chip'+(st.year===y&&!st.month?' on':'')+'" data-c="y" data-v="'+y+'">'+y+'<b>'+years[y]+'</b></button>'}).join('');
+      if(five)c+='<span class="chip sep">|</span><button type="button" class="chip'+(st.stars===5?' on':'')+'" data-c="s" data-v="5">5 stars<b>'+five+'</b></button>';
+      chips.innerHTML=c;
+    }
+    function list(){
+      var q2=st.q.trim().toLowerCase();
+      var out=lib.filter(function(b){
+        if(st.genre&&b.g.indexOf(st.genre)<0)return false;
+        if(st.year&&(!b.d||b.d.slice(0,4)!==st.year))return false;
+        if(st.month&&(!b.d||+b.d.slice(5,7)!==st.month))return false;
+        if(st.stars===5&&b.r!==5)return false;
+        if(st.stars===1&&!b.r)return false;
+        if(q2&&(b.t+' '+b.a).toLowerCase().indexOf(q2)<0)return false;
+        return true;
+      });
+      if(st.stars===1)out.sort(function(a,b){return (b.r||0)-(a.r||0)});
+      return out;
+    }
+    function label(n){
+      var bits=[];
+      if(st.stars===5)bits.push('five star');
+      if(st.genre)bits.push(st.genre);
+      var what=n===1?'book':'books', when='';
+      if(st.month)when=' finished in '+MON[st.month-1]+' '+st.year;
+      else if(st.year)when=' finished in '+st.year;
+      var s2=bits.length?' '+bits.join(' ')+' '+what:' '+what;
+      if(st.stars===1)s2=' rated books, highest first';
+      if(st.q)s2+=' matching "'+esc(st.q)+'"';
+      var any=st.genre||st.year||st.month||st.stars||st.q;
+      return '<strong>'+n+'</strong><span>'+s2+when+'</span>'+(any?'<button type="button" data-c="all">Clear</button>':'');
+    }
+    function draw(){
+      chipsHtml();
+      var out=list(), cap=st.all?out.length:24;
+      stat.innerHTML=label(out.length);
+      grid.innerHTML=out.length?out.slice(0,cap).map(function(b,i){
+        var r=b.r?'<span class="pill">'+(p.pic?'<img src="'+esc(p.pic)+'" alt="">':'')+(Math.round(b.r*10)/10).toFixed(1)+'</span>':'';
+        return '<a class="lb" style="--i:'+Math.min(i,24)+'" href="'+esc(b.url||p.url)+'" target="_blank" rel="noopener"><div class="cv"><img src="'+esc(b.img)+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">'+r+'</div><b>'+esc(b.t)+'</b><span class="au">'+esc(b.a)+'</span></a>';
+      }).join(''):'<p class="lib-none">Nothing here yet.</p>';
+      more.hidden=out.length<=cap; more.textContent='Show all '+out.length+' books';
+    }
+    function set(o,scroll){
+      st={genre:null,year:null,month:null,stars:0,q:st.q,all:false};
+      for(var k in o)st[k]=o[k];
+      draw();
+      if(scroll){var top=card.getBoundingClientRect().top+window.pageYOffset-20;window.scrollTo({top:top,behavior:reduce?'auto':'smooth'})}
+    }
+    card.addEventListener('click',function(e){
+      var c=e.target.closest('[data-c]');if(!c)return;
+      var t=c.dataset.c,v=c.dataset.v;
+      if(t==='all')set({q:''}),q.value='';
+      else if(t==='g')set(st.genre===v?{}:{genre:v});
+      else if(t==='y')set(st.year===v&&!st.month?{}:{year:v});
+      else if(t==='s')set(st.stars===5?{}:{stars:5});
+    });
+    more.addEventListener('click',function(){st.all=true;draw()});
+    var tm;q.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(function(){st.q=q.value;st.all=false;draw()},120)});
+    draw();
+    return set;
+  }
   function render(d,live){
     d.people.forEach(function(p){var el=document.getElementById('fz-'+p.key);if(!el)return;var was=[].map.call(el.querySelectorAll('.fc'),function(f){return f.classList.contains('in')});el.innerHTML=block(p,d.year);wire(el);donutHover(el);
+      var go=library(el,p,d.year);
+      if(go){
+        el.querySelectorAll('.dn [data-g]').forEach(function(x){x.addEventListener('click',function(){var g=(p.allGenres[+x.dataset.g]||{}).name;if(g)go({genre:g},true)})});
+        el.querySelectorAll('.mo [data-m]').forEach(function(x){x.addEventListener('click',function(){go({year:String(d.year),month:+x.dataset.m},true)})});
+        el.querySelectorAll('[data-go]').forEach(function(x){x.addEventListener('click',function(){go(x.dataset.go==='five'?{stars:5}:{stars:1},true)})});
+        el.querySelectorAll('.gl strong').forEach(function(x){x.style.cursor='pointer';x.title='See the books';x.addEventListener('click',function(){go({year:String(d.year)},true)})});
+      }
       el.querySelectorAll('.fc').forEach(function(fc,i){if(was[i]||!io){fc.style.transition='none';reveal(fc);fc.offsetHeight;fc.style.transition=''}else io.observe(fc)})});
     var n=document.getElementById('tzNote');
     if(n)n.textContent=live?'Live from our Fable profiles. Updated '+new Date(d.updated).toLocaleDateString([], {month:'long',day:'numeric'})+'.':'Stats from our Fable profiles.';
