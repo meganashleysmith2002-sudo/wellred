@@ -351,14 +351,48 @@ html:not(.xmas) .join .art .plain{display:block;font-family:var(--display);font-
 .fz-go{display:inline-block;margin-top:4px;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px;justify-self:start}
 .fz-go:hover{color:var(--red)}
 .tz-note{text-align:center;max-width:40em;margin:34px auto 0;color:var(--ink-soft);font-size:.92rem}
+/* motion */
+.fc{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.25,1)}
+.fc.in{opacity:1;transform:none}
+.fz-row .fc:nth-child(2){transition-delay:.12s}
+a.bk{color:inherit;text-decoration:none;display:block;opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.25,1);transition-delay:calc(var(--i,0) * 60ms + .15s)}
+.fc.in a.bk{opacity:1;transform:none}
+.bk .cv img{transition:transform .45s cubic-bezier(.2,.8,.25,1),box-shadow .45s}
+.bk .cv{transition:transform .45s cubic-bezier(.2,.8,.25,1)}
+.bk .go{position:absolute;left:0;right:0;top:0;aspect-ratio:2/3;display:flex;align-items:center;justify-content:center;border-radius:6px;background:rgba(21,53,38,.55);color:#fff;font-weight:700;font-size:.85rem;letter-spacing:.04em;opacity:0;transition:opacity .3s}
+.bk .go span{border:1.5px solid #fff;border-radius:999px;padding:7px 13px;transform:translateY(8px);transition:transform .35s cubic-bezier(.2,.8,.25,1)}
+.bk .pill{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.bk figcaption b{transition:color .25s}
+@media(hover:hover){
+  a.bk:hover .cv{transform:translateY(-10px) rotate(-2deg)}
+  a.bk:hover .cv img:first-child{box-shadow:0 22px 30px -14px rgba(0,0,0,.75)}
+  a.bk:hover .go{opacity:1}
+  a.bk:hover .go span{transform:none}
+  a.bk:hover .pill{transform:scale(1.14) rotate(-4deg)}
+  a.bk:hover figcaption b{color:var(--fz-pink)}
+}
+a.bk:focus-visible{outline:2px solid var(--fz-pink);outline-offset:6px;border-radius:8px}
+.dn circle{transition:stroke-dasharray 1.1s cubic-bezier(.3,.8,.3,1),stroke-width .25s,opacity .25s;cursor:pointer}
+.dn circle.hi{stroke-width:36}
+.dn svg.dim circle:not(.hi){opacity:.35}
+.dn li{cursor:default;transition:opacity .25s,transform .25s}
+.dn ul.dim li:not(.hi){opacity:.45}
+.dn li.hi{transform:translateX(4px)}
+.gtrack i{width:0;transition:width 1.4s cubic-bezier(.3,.8,.3,1) .2s}
+.fc.in .gtrack i{width:var(--w)}
+.mo i{height:2px;transition:height .9s cubic-bezier(.3,.8,.3,1);transition-delay:calc(var(--i,0) * 45ms + .3s)}
+.fc.in .mo i{height:var(--h)}
+.fc-arrows button{transition:background .2s,transform .2s}
+.fc-arrows button:not(:disabled):hover{transform:scale(1.08)}
+@media(prefers-reduced-motion:reduce){.fc,a.bk,.gtrack i,.mo i,.dn circle{transition:none!important}.fc,a.bk{opacity:1;transform:none}}
 @media(max-width:900px){.fz-row{grid-template-columns:1fr}}
 @media(max-width:520px){.dn{grid-template-columns:1fr;justify-items:center}.dn ul{width:100%}.fc-arrows{display:none}}
 </style>
 <style id="pro">
 /* ===== Editorial pass (Dec 2026): calmer surfaces, dashed rules, one type rhythm. Remove "pro" from <html> to undo. ===== */
 html.pro body{background-image:none;background-color:#FCF5F3}
-html.pro .garland,html.pro .top{background-color:var(--stripe-a);background-image:repeating-linear-gradient(90deg,var(--stripe-a) 0 18px,var(--stripe-b) 18px 36px)}
-html.pro .top{margin-top:0;border-bottom:1px solid rgba(42,20,18,.12)}
+html.pro .garland,html.pro nav.top{background-color:var(--stripe-a);background-image:repeating-linear-gradient(90deg,var(--stripe-a) 0 18px,var(--stripe-b) 18px 36px)}
+html.pro nav.top{margin-top:0;border-bottom:1px solid rgba(42,20,18,.12)}
 html.pro.xmas .how{background:none}
 html.pro .sec{padding:clamp(48px,7vw,84px) 0 0}
 html.pro .sec > .wrap{border-top:1px dashed rgba(42,20,18,.4);padding-top:clamp(40px,6vw,64px)}
@@ -422,8 +456,8 @@ html.pro footer{margin-top:clamp(48px,7vw,84px)}
 
 <section class="sec" id="taste">
   <div class="wrap">
-    <div class="fz" id="fz-meg"></div>
     <div class="fz" id="fz-kait"></div>
+    <div class="fz" id="fz-meg"></div>
     <p class="tz-note" id="tzNote">Stats from our Fable profiles.</p>
   </div>
 </section>
@@ -483,49 +517,19 @@ html.pro footer{margin-top:clamp(48px,7vw,84px)}
 </script>
 <script>
 (function(){
-  var API='/api/holiday', LS='wellred-holiday-1220';
-  var f=document.getElementById('hpF'), err=document.getElementById('hpErr'), btn=document.getElementById('hpBtn');
-  function show(id){['hpForm','hpDone','hpFull'].forEach(function(x){document.getElementById(x).hidden=(x!==id)})}
-  function setLeft(n){document.getElementById('hpLeft').textContent = n===1?'1 spot left':n+' spots left'}
-  try{ if(localStorage.getItem(LS)) show('hpDone'); }catch(e){}
-  fetch(API).then(function(r){return r.json()}).then(function(d){
-    if(typeof d.left!=='number') return;
-    setLeft(d.left);
-    var mine=false; try{mine=!!localStorage.getItem(LS)}catch(e){}
-    if(!mine && (d.left<=0 || d.closed)) show('hpFull');
-  }).catch(function(){});
-  f.addEventListener('submit',function(e){
-    e.preventDefault(); err.textContent='';
-    var d={action:'join',name:f.name.value.trim(),phone:f.phone.value.trim(),email:f.email.value.trim(),book:f.book.value.trim()};
-    if(d.name.split(/\s+/).length<2){err.textContent='Please add your first and last name.';return}
-    if(d.phone.replace(/\D/g,'').length<10){err.textContent='Please add a phone number we can text.';return}
-    btn.disabled=true; btn.textContent='Saving...';
-    fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){return [r.status,j]})}).then(function(x){
-      var st=x[0], j=x[1];
-      if(j.ok){ try{localStorage.setItem(LS,j.id)}catch(e){} show('hpDone'); if(window.fbq) try{fbq('track','Lead')}catch(e){} return; }
-      btn.disabled=false; btn.textContent='Save my spot';
-      if(st===409){show('hpFull');return}
-      if(st===403){err.textContent='Sign-ups are closed.';return}
-      err.textContent = j.error==='email'?'That email doesn\'t look right.':j.error==='phone'?'Please add a phone number we can text.':j.error==='name'?'Please add your first and last name.':'Something went wrong. Try again or text Meg at 954-806-3579.';
-    }).catch(function(){btn.disabled=false; btn.textContent='Save my spot'; err.textContent='Something went wrong. Try again or text Meg at 954-806-3579.';});
-  });
-})();
-</script>
-<script>
-(function(){
-  var FALLBACK={"year":2026,"people":[{"key":"meg","name":"Meg","url":"https://fable.co/fabler/megan-smith-474418166728","pic":"https://img.fablecdn.net/images/cdn.fable.co/profile_pics/6862eeb3-63d8-4e73-94ab-a49ebf66a08f.jpg","year":2026,"books":26,"goal":30,"avg":4.2,"bestStreak":4,"months":[{"month":"jan","count":5},{"month":"feb","count":4},{"month":"mar","count":5},{"month":"apr","count":1},{"month":"may","count":2},{"month":"jun","count":0},{"month":"jul","count":3},{"month":"aug","count":2},{"month":"sep","count":2},{"month":"oct","count":1},{"month":"nov","count":0},{"month":"dec","count":1}],"allGenres":[{"name":"Romance","count":45},{"name":"Fantasy","count":16},{"name":"Literary Fiction","count":13},{"name":"Young Adult","count":12},{"name":"Historical Fiction","count":8}],"allTotal":103,"topRated":[{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9781538777015.jpg?w=600","title":"Never Say Die","author":"Ke Huy Quan"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780525426059.jpg?w=600","title":"Everything Is Tuberculosis: The History and Persistence of Our Deadliest Infection","author":"John Green"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780008355371.jpg?w=600","title":"Cher","author":"Cher"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9781460713051.jpg?w=600","title":"Famesick","author":"Lena Dunham"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/0811211401.jpg?w=600","title":"Near to the Wild Heart","author":"Clarice Lispector"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780063037328.jpg?w=600","title":"Finding Me","author":"Viola Davis"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780060959470.jpg?w=600","title":"All About Love: New Visions","author":"bell hooks"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780374602635.jpg?w=600","title":"Intermezzo","author":"Sally Rooney"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9781738772018.jpg?w=600","title":"GIRL MESS: a Katabasis in verse","author":"Kim Rashidi"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/cThbiBSZ22.jpg?w=600","title":"I'm Glad My Mom Died","author":"jennette mccurdy"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9781941360415.jpg?w=600","title":"Carmilla","author":"Joseph Sheridan Le Fanu"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9781761385995.jpg?w=600","title":"Reservoir Bitches","author":"Dahlia de la Cerda"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780802165176.jpg?w=600","title":"Heart the Lover","author":"Lily King"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780857309068.jpg?w=600","title":"Heap Earth Upon It","author":"Chloe Michelle Howarth"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9781668034361.jpg?w=600","title":"The Safekeep","author":"Yael van der Wouden"}]},{"key":"kait","name":"Kaitlyn","url":"https://fable.co/fabler/kait-182618409330","pic":"https://img.fablecdn.net/images/cdn.fable.co/profile_pics/4bffbfad-039b-43ab-ad3e-d74d9a45983f.jpg","year":2026,"books":45,"goal":30,"avg":3.8,"bestStreak":45,"months":[{"month":"jan","count":5},{"month":"feb","count":5},{"month":"mar","count":4},{"month":"apr","count":2},{"month":"may","count":8},{"month":"jun","count":6},{"month":"jul","count":4},{"month":"aug","count":3},{"month":"sep","count":1},{"month":"oct","count":4},{"month":"nov","count":2},{"month":"dec","count":1}],"allGenres":[{"name":"Romance","count":105},{"name":"Fantasy","count":45},{"name":"Literary Fiction","count":43},{"name":"Young Adult","count":23},{"name":"Classics","count":13}],"allTotal":184,"topRated":[{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780593804148.jpg?w=600","title":"One Day, Everyone Will Have Always Been Against This","author":"Omar El Akkad"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780811230674.jpg?w=600","title":"An Apprenticeship or The Book of Pleasures","author":"Clarice Lispector"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780811237536.jpg?w=600","title":"The Hour Of The Star","author":"Clarice Lispector"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780804152976.jpg?w=600","title":"Perfume","author":"Patrick Suskind"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780811220699.jpg?w=600","title":"The Passion According to G.H.","author":"Clarice Lispector"},{"rating":4.5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9781609450298.jpg?w=600","title":"The Days of Abandonment","author":"Elena Ferrante"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9781941360415.jpg?w=600","title":"Carmilla","author":"Joseph Sheridan Le Fanu"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780063356603.jpg?w=600","title":"Margo's Got Money Troubles","author":"Rufi Thorpe"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780062968807.jpg?w=600","title":"Everything I Know About Love","author":"Dolly Alderton"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780316485357.jpg?w=600","title":"Little Weirds","author":"Jenny Slate"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780547544403.jpg?w=600","title":"A Room Of One's Own","author":"Virginia Woolf"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780802165183.jpg?w=600","title":"Heart the Lover","author":"Lily King"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780316573788.jpg?w=600","title":"The Knight and the Moth","author":"Rachel Gillig"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780593129333.jpg?w=600","title":"Famesick","author":"Lena Dunham"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9781250817877.jpg?w=600","title":"My Body","author":"Emily Ratajkowski"}]}]};
+  var FALLBACK={"year":2026,"people":[{"key":"meg","name":"Meg","url":"https://fable.co/fabler/megan-smith-474418166728","pic":"https://img.fablecdn.net/images/cdn.fable.co/profile_pics/6862eeb3-63d8-4e73-94ab-a49ebf66a08f.jpg","year":2026,"books":26,"goal":30,"avg":4.2,"bestStreak":4,"months":[{"month":"jan","count":5},{"month":"feb","count":4},{"month":"mar","count":5},{"month":"apr","count":1},{"month":"may","count":2},{"month":"jun","count":0},{"month":"jul","count":3},{"month":"aug","count":2},{"month":"sep","count":2},{"month":"oct","count":1},{"month":"nov","count":0},{"month":"dec","count":1}],"allGenres":[{"name":"Romance","count":45},{"name":"Fantasy","count":16},{"name":"Literary Fiction","count":13},{"name":"Young Adult","count":12},{"name":"Historical Fiction","count":8}],"allTotal":103,"topRated":[{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9781538777015.jpg?w=600","url":"https://fable.co/book/never-say-die-by-ke-huy-quan-9781538777015","title":"Never Say Die","author":"Ke Huy Quan"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780525426059.jpg?w=600","url":"https://fable.co/book/everything-is-tuberculosis-the-history-and-persistence-of-our-deadliest-infection-by-john-green-9780525426059","title":"Everything Is Tuberculosis: The History and Persistence of Our Deadliest Infection","author":"John Green"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780008355371.jpg?w=600","url":"https://fable.co/book/cher-by-cher-9780008355371","title":"Cher","author":"Cher"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9781460713051.jpg?w=600","url":"https://fable.co/book/famesick-by-lena-dunham-9781460713051","title":"Famesick","author":"Lena Dunham"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/0811211401.jpg?w=600","url":"https://fable.co/book/near-to-the-wild-heart-by-clarice-lispector-0811211401","title":"Near to the Wild Heart","author":"Clarice Lispector"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780063037328.jpg?w=600","url":"https://fable.co/book/finding-me-by-viola-davis-9780063037328","title":"Finding Me","author":"Viola Davis"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780060959470.jpg?w=600","url":"https://fable.co/book/all-about-love-new-visions-by-bell-hooks-9780060959470","title":"All About Love: New Visions","author":"bell hooks"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780374602635.jpg?w=600","url":"https://fable.co/book/intermezzo-by-sally-rooney-9780374602635","title":"Intermezzo","author":"Sally Rooney"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9781738772018.jpg?w=600","url":"https://fable.co/book/girl-mess-a-katabasis-in-verse-by-kim-rashidi-9781738772018","title":"GIRL MESS: a Katabasis in verse","author":"Kim Rashidi"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/cThbiBSZ22.jpg?w=600","url":"https://fable.co/fabler/megan-smith-474418166728","title":"I'm Glad My Mom Died","author":"jennette mccurdy"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9781941360415.jpg?w=600","url":"https://fable.co/book/carmilla-by-joseph-sheridan-le-fanu-carmen-maria-machado-9781941360415","title":"Carmilla","author":"Joseph Sheridan Le Fanu"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9781761385995.jpg?w=600","url":"https://fable.co/book/reservoir-bitches-by-dahlia-de-la-cerda-julia-sanches-heather-cleary-9781761385995","title":"Reservoir Bitches","author":"Dahlia de la Cerda"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780802165176.jpg?w=600","url":"https://fable.co/book/heart-the-lover-by-lily-king-9780802165176","title":"Heart the Lover","author":"Lily King"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780857309068.jpg?w=600","url":"https://fable.co/book/heap-earth-upon-it-by-chloe-michelle-howarth-9780857309068","title":"Heap Earth Upon It","author":"Chloe Michelle Howarth"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9781668034361.jpg?w=600","url":"https://fable.co/book/the-safekeep-by-yael-van-der-wouden-9781668034361","title":"The Safekeep","author":"Yael van der Wouden"}]},{"key":"kait","name":"Kaitlyn","url":"https://fable.co/fabler/kait-182618409330","pic":"https://img.fablecdn.net/images/cdn.fable.co/profile_pics/4bffbfad-039b-43ab-ad3e-d74d9a45983f.jpg","year":2026,"books":45,"goal":30,"avg":3.8,"bestStreak":45,"months":[{"month":"jan","count":5},{"month":"feb","count":5},{"month":"mar","count":4},{"month":"apr","count":2},{"month":"may","count":8},{"month":"jun","count":6},{"month":"jul","count":4},{"month":"aug","count":3},{"month":"sep","count":1},{"month":"oct","count":4},{"month":"nov","count":2},{"month":"dec","count":1}],"allGenres":[{"name":"Romance","count":105},{"name":"Fantasy","count":45},{"name":"Literary Fiction","count":43},{"name":"Young Adult","count":23},{"name":"Classics","count":13}],"allTotal":184,"topRated":[{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780593804148.jpg?w=600","url":"https://fable.co/book/one-day-everyone-will-have-always-been-against-this-by-omar-el-akkad-9780593804148","title":"One Day, Everyone Will Have Always Been Against This","author":"Omar El Akkad"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780811230674.jpg?w=600","url":"https://fable.co/book/an-apprenticeship-or-the-book-of-pleasures-by-clarice-lispector-stefan-tobler-sheila-heti-benjamin-moser-9780811230674","title":"An Apprenticeship or The Book of Pleasures","author":"Clarice Lispector"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780811237536.jpg?w=600","url":"https://fable.co/book/hour-of-the-star-the-by-clarice-lispector-nov-8-2011-by-clarice-lispector-9780811237536","title":"The Hour Of The Star","author":"Clarice Lispector"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780804152976.jpg?w=600","url":"https://fable.co/book/perfume-by-patrick-suskind-catherine-lacey-9780804152976","title":"Perfume","author":"Patrick Suskind"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780811220699.jpg?w=600","url":"https://fable.co/book/the-passion-according-to-g-h-by-clarice-lispector-caetano-veloso-idra-novey-9780811220699","title":"The Passion According to G.H.","author":"Clarice Lispector"},{"rating":4.5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9781609450298.jpg?w=600","url":"https://fable.co/book/the-days-of-abandonment-by-elena-ferrante-ann-goldstein-9781609450298","title":"The Days of Abandonment","author":"Elena Ferrante"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9781941360415.jpg?w=600","url":"https://fable.co/book/carmilla-by-joseph-sheridan-le-fanu-carmen-maria-machado-9781941360415","title":"Carmilla","author":"Joseph Sheridan Le Fanu"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780063356603.jpg?w=600","url":"https://fable.co/book/margo-s-got-money-troubles-by-rufi-thorpe-9780063356603","title":"Margo's Got Money Troubles","author":"Rufi Thorpe"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780062968807.jpg?w=600","url":"https://fable.co/book/everything-i-know-about-love-by-dolly-alderton-9780062968807","title":"Everything I Know About Love","author":"Dolly Alderton"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780316485357.jpg?w=600","url":"https://fable.co/book/little-weirds-by-jenny-slate-9780316485357","title":"Little Weirds","author":"Jenny Slate"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780547544403.jpg?w=600","url":"https://fable.co/book/a-room-of-one-s-own-by-virginia-woolf-9780547544403","title":"A Room Of One's Own","author":"Virginia Woolf"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780802165183.jpg?w=600","url":"https://fable.co/book/heart-the-lover-by-lily-king-9780802165183","title":"Heart the Lover","author":"Lily King"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780316573788.jpg?w=600","url":"https://fable.co/book/the-knight-and-the-moth-by-rachel-gillig-9780316573788","title":"The Knight and the Moth","author":"Rachel Gillig"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780593129333.jpg?w=600","url":"https://fable.co/book/famesick-by-lena-dunham-9780593129333","title":"Famesick","author":"Lena Dunham"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9781250817877.jpg?w=600","url":"https://fable.co/book/my-body-by-emily-ratajkowski-9781250817877","title":"My Body","author":"Emily Ratajkowski"}]}]};
   var COLORS=['#F7B8C6','#F6D44A','#F08A5D','#A8CF8E','#C3B1F0'];
   function esc(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function poss(n){return n+"'s"}
   function donut(gs){
     var tot=gs.reduce(function(s,g){return s+g.count},0)||1, r=70, C=2*Math.PI*r, off=0, gap=gs.length>1?3:0;
-    var arcs=gs.map(function(g,i){var len=g.count/tot*C, a='<circle cx="95" cy="95" r="70" fill="none" stroke="'+COLORS[i%5]+'" stroke-width="30" stroke-dasharray="'+Math.max(len-gap,0.5)+' '+C+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 95 95)"/>';off+=len;return a}).join('');
+    var arcs=gs.map(function(g,i){var len=g.count/tot*C, a='<circle data-g="'+i+'" data-len="'+Math.max(len-gap,0.5)+'" cx="95" cy="95" r="70" fill="none" stroke="'+COLORS[i%5]+'" stroke-width="30" stroke-dasharray="0 '+C+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 95 95)"><title>'+esc(g.name)+': '+g.count+'</title></circle>';off+=len;return a}).join('');
     return '<svg viewBox="0 0 190 190" role="img" aria-label="Genre breakdown">'+arcs+'</svg>';
   }
   function books(p){
-    return (p.topRated||[]).map(function(b){
+    return (p.topRated||[]).map(function(b,i){
       var r=(Math.round(b.rating*10)/10).toFixed(1);
-      return '<figure class="bk"><div class="cv"><img src="'+esc(b.image)+'" alt="'+esc(b.title)+'" loading="lazy" onerror="this.style.visibility=\'hidden\'"><span class="pill">'+(p.pic?'<img src="'+esc(p.pic)+'" alt="">':'')+r+'</span></div><figcaption><b>'+esc(b.title)+'</b>'+(b.author?'<span>'+esc(b.author)+'</span>':'')+'</figcaption></figure>';
+      return '<a class="bk" style="--i:'+Math.min(i,8)+'" href="'+esc(b.url||p.url)+'" target="_blank" rel="noopener" aria-label="'+esc(b.title)+(b.author?' by '+esc(b.author):'')+', rated '+r+', on Fable"><div class="cv"><img src="'+esc(b.image)+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><span class="go" aria-hidden="true"><span>View on Fable &#8599;</span></span><span class="pill">'+(p.pic?'<img src="'+esc(p.pic)+'" alt="">':'')+r+'</span></div><figcaption><b>'+esc(b.title)+'</b>'+(b.author?'<span>'+esc(b.author)+'</span>':'')+'</figcaption></a>';
     }).join('');
   }
   function block(p,year){
@@ -536,13 +540,13 @@ html.pro footer{margin-top:clamp(48px,7vw,84px)}
     h+='<div class="fz-row">';
     var gs=p.allGenres||[];
     if(gs.length){
-      h+='<article class="fc"><div class="fc-top"><div><span class="fc-k">Most read</span><h3>Genres</h3></div></div><div class="dn">'+donut(gs)+'<ul>'+gs.map(function(g,i){return '<li><i style="background:'+COLORS[i%5]+'"></i><span>'+esc(g.name)+'</span><b>'+g.count+'</b></li>'}).join('')+'</ul></div><p class="fc-foot">All time on Fable'+(p.allTotal?', '+p.allTotal+' books finished':'')+'</p></article>';
+      h+='<article class="fc"><div class="fc-top"><div><span class="fc-k">Most read</span><h3>Genres</h3></div></div><div class="dn">'+donut(gs)+'<ul>'+gs.map(function(g,i){return '<li data-g="'+i+'"><i style="background:'+COLORS[i%5]+'"></i><span>'+esc(g.name)+'</span><b>'+g.count+'</b></li>'}).join('')+'</ul></div><p class="fc-foot">All time on Fable'+(p.allTotal?', '+p.allTotal+' books finished':'')+'</p></article>';
     }
     var pct=p.goal?Math.min(100,Math.round(p.books/p.goal*100)):0;
-    h+='<article class="fc"><div class="fc-top"><div><span class="fc-k">In '+year+'</span><h3>Reading Goal</h3></div></div><div class="gl"><strong>'+p.books+'</strong><span>'+(p.goal?(p.books>=p.goal?'books, past a '+p.goal+' book goal':'of '+p.goal+' books'):'books read')+'</span></div>'+(p.goal?'<div class="gtrack" role="img" aria-label="'+pct+'% of reading goal"><i style="width:'+pct+'%"></i></div>':'');
+    h+='<article class="fc"><div class="fc-top"><div><span class="fc-k">In '+year+'</span><h3>Reading Goal</h3></div></div><div class="gl"><strong data-n="'+p.books+'">'+p.books+'</strong><span>'+(p.goal?(p.books>=p.goal?'books, past a '+p.goal+' book goal':'of '+p.goal+' books'):'books read')+'</span></div>'+(p.goal?'<div class="gtrack" role="img" aria-label="'+pct+'% of reading goal"><i style="--w:'+pct+'%"></i></div>':'');
     if(p.months&&p.months.length){
       var mx=Math.max.apply(null,p.months.map(function(m){return m.count}).concat([1]));
-      h+='<div class="mo" role="img" aria-label="Books finished each month">'+p.months.map(function(m){return '<div title="'+esc(m.month)+': '+m.count+'"><i style="height:'+Math.round(m.count/mx*56)+'px"></i><span>'+esc(m.month.charAt(0))+'</span></div>'}).join('')+'</div>';
+      h+='<div class="mo" role="img" aria-label="Books finished each month">'+p.months.map(function(m,i){return '<div title="'+esc(m.month)+': '+m.count+'"><i style="--i:'+i+';--h:'+Math.max(2,Math.round(m.count/mx*56))+'px"></i><span>'+esc(m.month.charAt(0))+'</span></div>'}).join('')+'</div>';
     }
     var f=[];
     if(p.avg)f.push('<div><b>'+(Math.round(p.avg*10)/10).toFixed(1)+'</b><span>average rating</span></div>');
@@ -559,8 +563,25 @@ html.pro footer{margin-top:clamp(48px,7vw,84px)}
     btns.forEach(function(b){b.addEventListener('click',function(){car.scrollBy({left:Number(b.dataset.dir)*car.clientWidth*.8,behavior:'smooth'})})});
     car.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); upd();
   }
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function reveal(fc){
+    if(fc.classList.contains('in'))return; fc.classList.add('in');
+    fc.querySelectorAll('.dn circle').forEach(function(c,i){setTimeout(function(){c.setAttribute('stroke-dasharray',c.dataset.len+' 999')},reduce?0:150+i*120)});
+    var n=fc.querySelector('.gl strong[data-n]');
+    if(n&&!reduce){var to=+n.dataset.n,t0=null;n.textContent='0';requestAnimationFrame(function step(t){t0=t0||t;var k=Math.min(1,(t-t0)/1300);n.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)})}
+  }
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){reveal(e.target);io.unobserve(e.target)}})},{threshold:.18}):null;
+  function donutHover(el){
+    el.querySelectorAll('.dn').forEach(function(dn){
+      var svg=dn.querySelector('svg'),ul=dn.querySelector('ul');
+      function on(g){svg.classList.add('dim');ul.classList.add('dim');dn.querySelectorAll('[data-g]').forEach(function(x){x.classList.toggle('hi',x.dataset.g===g)})}
+      function off(){svg.classList.remove('dim');ul.classList.remove('dim');dn.querySelectorAll('.hi').forEach(function(x){x.classList.remove('hi')})}
+      dn.querySelectorAll('[data-g]').forEach(function(x){x.addEventListener('mouseenter',function(){on(x.dataset.g)});x.addEventListener('mouseleave',off)});
+    });
+  }
   function render(d,live){
-    d.people.forEach(function(p){var el=document.getElementById('fz-'+p.key);if(el){el.innerHTML=block(p,d.year);wire(el)}});
+    d.people.forEach(function(p){var el=document.getElementById('fz-'+p.key);if(!el)return;var was=[].map.call(el.querySelectorAll('.fc'),function(f){return f.classList.contains('in')});el.innerHTML=block(p,d.year);wire(el);donutHover(el);
+      el.querySelectorAll('.fc').forEach(function(fc,i){if(was[i]||!io){fc.style.transition='none';reveal(fc);fc.offsetHeight;fc.style.transition=''}else io.observe(fc)})});
     var n=document.getElementById('tzNote');
     if(n)n.textContent=live?'Live from our Fable profiles. Updated '+new Date(d.updated).toLocaleDateString([], {month:'long',day:'numeric'})+'.':'Stats from our Fable profiles.';
   }
