@@ -42,8 +42,8 @@ h1{font-family:'Shrikhand',Georgia,serif;font-weight:400;color:var(--red);font-s
 </head>
 <body>
 <div class="wrap">
-  <h1>Holiday party list</h1>
-  <p class="sub">Sunday, December 20, 2 to 5 PM. Hosts only, don't share this link. Tap "Text address" to send someone the address, then mark them as texted.</p>
+  <h1>Holiday dinner party list</h1>
+  <p class="sub">Saturday, January 2, 6 to 9 PM. Hosts only, don't share this link. Tap "Text address" to send someone the address, then mark them as texted.</p>
   <div class="stats">
     <div class="stat"><b id="sIn">0</b><span>signed up</span></div>
     <div class="stat"><b id="sLeft">0</b><span>spots left</span></div>
@@ -70,7 +70,7 @@ function askKey(msg){var k=window.prompt(msg||'Host passcode'); if(!k) return fa
 function smsLink(s){
   var digits=s.phone.replace(/\D/g,''); if(digits.length===10) digits='1'+digits;
   var a=addr.value.trim();
-  var msg='Hi '+first(s.name)+'! It\'s Meg from WellRed. You\'re on the list for the holiday party this Sunday, December 20, 2 to 5 PM.'+(a?' The address is '+a+'.':' The address is ')+' Don\'t forget your kids\' book! Can\'t wait to see you.';
+  var msg='Hi '+first(s.name)+'! It\'s Meg from WellRed. You\'re on the list for the holiday dinner party on Saturday, January 2, 6 to 9 PM.'+(a?' The address is '+a+'.':' The address is ')+' Don\'t forget your kids\' book! Can\'t wait to see you.';
   return 'sms:+'+digits+'?&body='+encodeURIComponent(msg);
 }
 function card(s){
