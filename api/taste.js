@@ -25,6 +25,15 @@ const splitTitle = (t) => {
   return { title, author };
 };
 
+// Fable book pages live at /book/<title-by-author slug>-<ISBN>; the ISBN is the cover's file name.
+const bookUrl = (b, fallback) => {
+  const isbn = ((b && b.cover_image_small) || '').match(/(\d{13}|\d{9}[\dX])\.(?:jpe?g|png|webp)/i);
+  if (!isbn) return fallback;
+  const slug = String((b && b.title) || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  return 'https://fable.co/book/' + (slug ? slug + '-' : '') + isbn[1];
+};
+
 const pickYear = (y, p) => {
   const ratings = (y.ratings && y.ratings.results) || [];
   const five = (ratings.find((r) => Number(r.rating) === 5) || {}).books || [];
@@ -76,7 +85,7 @@ export default async function handler(req, res) {
         const y = list.find((x) => x.year === year) || sorted[0];
         const all = allTimeGenres(list);
         const topRated = (Array.isArray(top) ? top : [])
-          .map((t, i) => ({ i, rating: Number(t.view_user_rating) || 0, image: t.book && t.book.cover_image_small, ...splitTitle(t.book && t.book.title) }))
+          .map((t, i) => ({ i, rating: Number(t.view_user_rating) || 0, image: t.book && t.book.cover_image_small, url: bookUrl(t.book, p.url), ...splitTitle(t.book && t.book.title) }))
           .filter((t) => t.rating >= 4 && t.image)
           .sort((a, b) => b.rating - a.rating || a.i - b.i)
           .slice(0, 15)
