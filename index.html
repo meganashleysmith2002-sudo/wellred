@@ -314,12 +314,12 @@ html:not(.xmas) .join .art .plain{display:block;font-family:var(--display);font-
         <p>Muriel Spark. The club voted it in for December. Short, strange and unsettling, and you can finish it in an afternoon.</p>
         <span class="go">See the pick &#8594;</span>
       </a>
-      <a class="tile t-meet rise" href="meetups.html">
+      <a class="tile t-meet rise" href="meetups.html#holiday">
         <img class="orn x" src="dec/orn3.webp" alt="">
-        <span class="lab">Come hang</span>
-        <h3>December meetup</h3>
-        <p>Details coming soon. Follow @thewellredclub to hear first. Our last meetup was a beach picnic at Fort Lauderdale Beach, talking Wild Dark Shore.</p>
-        <span class="go">See meetups &#8594;</span>
+        <span class="lab">Next meetup</span>
+        <h3>Holiday dinner party</h3>
+        <p>Saturday, January 2, 6 to 9 PM at a member's home. Dinner is on us, just bring a new kids' book for our holiday book drive. Only 20 spots.</p>
+        <span class="go">Save your spot &#8594;</span>
       </a>
       <a class="tile t-fable rise" href="https://fable.co/club/well-red-with-kait-570553311816?invite=f384a180-41fc-41d2-9996-ce3d58e4448c&amp;referralID=JLUVhdaTdO" target="_blank" rel="noopener">
         <img class="orn x" src="dec/orn6.webp" alt="">
@@ -338,7 +338,7 @@ html:not(.xmas) .join .art .plain{display:block;font-family:var(--display);font-
     <div class="steps">
       <div class="step rise"><div class="n">1</div><h3>The club votes</h3><p>We put up four books. Members vote on the site, and the winner is the month's read.</p></div>
       <div class="step rise"><div class="n">2</div><h3>Everybody reads</h3><p>Buy through our Bookshop.org list and the money goes to independent bookstores instead of a corporation. We get 10% back and it goes straight into better events.</p></div>
-      <div class="step rise"><div class="n">3</div><h3>We meet up</h3><p>Twice a month at a local South Florida business. Book talk, a drink, and usually something to make with your hands.</p></div>
+      <div class="step rise"><div class="n">3</div><h3>We meet up</h3><p>Every month at a local South Florida spot. Book talk, a drink, and usually something to make with your hands.</p></div>
     </div>
   </div>
 </section>
@@ -586,6 +586,26 @@ if("IntersectionObserver" in window){let seen=false;new IntersectionObserver(es=
   const close=()=>{cur=-1;open.innerHTML=hint;shelf.querySelectorAll('.spine').forEach(s=>s.classList.remove('face'))};
   shelf.addEventListener('click',e=>{const s=e.target.closest('.spine[data-i]');if(!s)return;const i=+s.dataset.i;if(i===cur){close();return}show(i)});
 }
+</script>
+<!-- Shelf moment: books drop onto the shelf as it scrolls into view (GSAP ScrollTrigger). Skipped for reduce motion. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  if(!window.gsap||!window.ScrollTrigger) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.registerPlugin(ScrollTrigger);
+  function run(){
+    var items=document.querySelectorAll('#books > *');
+    if(!items.length) return;
+    gsap.from(items,{
+      y:-140, opacity:0, rotation:function(i){return i%2?4:-4},
+      duration:.7, ease:'power3.out', stagger:.09, clearProps:'transform,opacity',
+      scrollTrigger:{trigger:'#shelf .shelf', start:'top 78%', once:true}
+    });
+  }
+  if(document.readyState==='complete') run(); else window.addEventListener('load',run);
+})();
 </script>
 </body>
 </html>
