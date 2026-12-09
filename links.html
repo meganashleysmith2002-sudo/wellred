@@ -20,7 +20,9 @@ body{font-family:"EB Garamond",Georgia,serif;color:var(--cream);min-height:100vh
 body::before{content:"";position:fixed;inset:0;z-index:-2;background:#1A0807 url(img/links-bg.jpg) center 40%/cover no-repeat}
 body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,6,5,.55) 0%,rgba(20,6,5,.35) 45%,rgba(20,6,5,.7) 100%)}
 .wrap{width:100%;max-width:580px;display:flex;flex-direction:column;align-items:center;text-align:center}
-.av{width:132px;height:132px;border-radius:50%;object-fit:cover;border:2px solid var(--line);box-shadow:0 14px 34px -14px rgba(0,0,0,.7)}
+.av{width:132px;height:132px;border-radius:50%;object-fit:cover;box-shadow:0 14px 34px -14px rgba(0,0,0,.7);animation:pop .7s cubic-bezier(.34,1.56,.64,1) .15s both}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.av{animation:none}}
 h1{font-weight:700;font-size:2.6rem;line-height:1;margin-top:22px;letter-spacing:-.01em}
 .bio{font-size:1.3rem;margin-top:12px;line-height:1.35}
 .mail{font-size:1.2rem;color:var(--cream);text-decoration:none;margin-top:4px}
@@ -41,7 +43,7 @@ h1{font-weight:700;font-size:2.6rem;line-height:1;margin-top:22px;letter-spacing
 </head>
 <body>
 <main class="wrap">
-  <img class="av" src="img/t-us.jpg" alt="Kaitlyn and Meg">
+  <img class="av" src="img/logo.png" alt="WellRed logo">
   <h1>WellRed</h1>
   <p class="bio">a South Florida book club, run by Kaitlyn &amp; Meg</p>
   <a class="mail" href="mailto:support@wellred.club">support@wellred.club</a>
