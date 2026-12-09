@@ -8,7 +8,7 @@
 <title>Our reading taste | WellRed</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Archivo:ital,wght@0,400;0,500;0,700;0,800;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=DM+Serif+Display&family=Archivo:ital,wght@0,400;0,500;0,700;0,800;1,500&display=swap">
 <style>
 /* VOICE   girls' night poster: loud, warm, a little cheeky
    IDEA    a wine-bar club poster pasted on candy-stripe wallpaper
@@ -307,36 +307,52 @@ html:not(.xmas) .join .art .plain{display:block;font-family:var(--display);font-
 @media(max-width:820px){.party{grid-template-columns:1fr}.signup .btn{align-self:stretch;justify-content:center}}
 </style>
 <style>
-.tz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.tp{background:#fff;border:1px solid rgba(42,20,18,.14);border-radius:12px;padding:28px 26px;display:flex;flex-direction:column;min-width:0}
-.tp h2{font-family:var(--display);font-weight:400;color:var(--red);font-size:clamp(2rem,3.4vw,2.6rem);line-height:1;margin:0}
-.tp .yr{font-style:italic;text-transform:uppercase;letter-spacing:.1em;font-size:.74rem;font-weight:600;color:var(--red)}
-.tp-k{font-weight:600;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin:24px 0 10px}
-.tp ul{list-style:none;margin:0;padding:0}
-.tp-goal{margin-top:16px}
-.tp-goal p{font-size:1.05rem}.tp-goal b{font-family:var(--display);font-weight:400;font-size:1.7rem;color:var(--red)}
-.tp-track{height:10px;background:var(--blush-2);border-radius:5px;overflow:hidden;margin-top:8px}
-.tp-track i{display:block;height:100%;background:var(--red)}
-.tp-facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;color:var(--ink-soft);font-size:.95rem}
-.tp-months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;align-items:end;height:90px}
-.tp-months div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
-.tp-months i{display:block;width:100%;background:var(--red);border-radius:3px 3px 0 0;min-height:2px}
-.tp-months span{font-size:.62rem;text-transform:uppercase;color:var(--ink-soft)}
-.tp-bars li{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.4em;align-items:center;gap:10px;font-size:.95rem;padding:3px 0}
-.tp-bars .bar{height:10px;background:var(--blush-2);border-radius:5px;overflow:hidden}
-.tp-bars .bar i{display:block;height:100%;background:var(--red);border-radius:5px}
-.tp-bars .c{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-soft)}
-.tp-auth li{padding:5px 0;border-bottom:1px dashed rgba(42,20,18,.18);font-size:.97rem}
-.tp-auth li span{color:var(--ink-soft);font-size:.9rem}
-.tp-covers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.tp-covers figure{margin:0}
-.tp-covers img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:4px;box-shadow:0 8px 16px -10px rgba(42,20,18,.6);background:var(--blush-2)}
-.tp-covers figcaption{font-size:.78rem;line-height:1.3;margin-top:6px;color:var(--ink-soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tp-go{margin-top:auto;padding-top:24px;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px}
-.tp-go:hover{color:var(--red)}
-.tz-note{text-align:center;max-width:40em;margin:26px auto 0;color:var(--ink-soft);font-size:.92rem}
-.sec > .wrap.ruled{border-top:1px dashed rgba(42,20,18,.4);padding-top:clamp(40px,6vw,64px)}
-@media(max-width:860px){.tz{grid-template-columns:1fr}}
+#taste{--fz-bg:#153526;--fz-bg2:#1C4231;--fz-pink:#F7B8C6;--fz-yellow:#F6D44A;--fz-serif:'DM Serif Display',Georgia,serif}
+.fz{display:grid;gap:18px}
+.fz + .fz{margin-top:clamp(40px,6vw,64px)}
+.fz-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px}
+.fc{background:var(--fz-bg);color:#fff;border-radius:24px;padding:clamp(22px,3vw,32px);min-width:0;position:relative}
+.fc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px}
+.fc-k{display:block;font-weight:600;font-size:1rem;color:#fff;margin-bottom:2px}
+.fc h2,.fc h3{font-family:var(--fz-serif);font-weight:400;color:var(--fz-pink);font-size:clamp(2rem,4vw,2.9rem);line-height:1;margin:0;letter-spacing:-.01em}
+.fc-arrows{display:flex;gap:8px;flex:none}
+.fc-arrows button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;font-size:1.1rem;cursor:pointer;display:grid;place-items:center}
+.fc-arrows button:hover{background:rgba(255,255,255,.1)}
+.fc-arrows button:disabled{opacity:.3;cursor:default}
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*clamp(22px,3vw,32px));padding:0 clamp(22px,3vw,32px) 4px;scroll-padding:0 clamp(22px,3vw,32px)}
+.car::-webkit-scrollbar{display:none}
+.bk{flex:0 0 clamp(128px,15vw,156px);scroll-snap-align:start;margin:0}
+.bk .cv{position:relative;padding-bottom:14px}
+.bk img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;background:var(--fz-bg2)}
+.pill{position:absolute;left:8px;bottom:0;display:inline-flex;align-items:center;gap:6px;background:var(--fz-yellow);color:#1E1A10;border-radius:999px;padding:3px 10px 3px 3px;font-weight:700;font-size:.85rem;font-variant-numeric:tabular-nums;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.pill img{width:22px;height:22px;border-radius:50%;aspect-ratio:1;object-fit:cover;background:#fff}
+.bk figcaption{margin-top:10px;font-size:.86rem;line-height:1.3;color:#fff}
+.bk figcaption b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600}
+.bk figcaption span{display:block;color:rgba(255,255,255,.6);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dn{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,3vw,34px);align-items:center}
+.dn svg{width:clamp(150px,17vw,190px);height:auto;display:block}
+.dn ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.dn li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;align-items:center;gap:10px;font-size:1rem}
+.dn li i{width:12px;height:12px;border-radius:50%}
+.dn li b{font-weight:600;font-variant-numeric:tabular-nums}
+.fc-foot{margin:22px 0 0;font-size:.82rem;color:rgba(255,255,255,.6)}
+.gl{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.gl strong{font-family:var(--fz-serif);font-weight:400;font-size:clamp(3.4rem,6vw,4.6rem);line-height:.9;color:#fff}
+.gl span{font-size:1.02rem;color:rgba(255,255,255,.8)}
+.gtrack{height:10px;border-radius:5px;background:rgba(255,255,255,.14);overflow:hidden;margin:16px 0 22px}
+.gtrack i{display:block;height:100%;background:var(--fz-yellow);border-radius:5px}
+.mo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;align-items:end;height:74px}
+.mo div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px}
+.mo i{display:block;width:100%;background:var(--fz-pink);border-radius:3px 3px 0 0;min-height:2px}
+.mo span{font-size:.62rem;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.gf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}
+.gf b{display:block;font-family:var(--fz-serif);font-weight:400;font-size:1.8rem;color:var(--fz-pink);line-height:1}
+.gf span{font-size:.82rem;color:rgba(255,255,255,.7)}
+.fz-go{display:inline-block;margin-top:4px;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px;justify-self:start}
+.fz-go:hover{color:var(--red)}
+.tz-note{text-align:center;max-width:40em;margin:34px auto 0;color:var(--ink-soft);font-size:.92rem}
+@media(max-width:900px){.fz-row{grid-template-columns:1fr}}
+@media(max-width:520px){.dn{grid-template-columns:1fr;justify-items:center}.dn ul{width:100%}.fc-arrows{display:none}}
 </style>
 <style id="pro">
 /* ===== Editorial pass (Dec 2026): calmer surfaces, dashed rules, one type rhythm. Remove "pro" from <html> to undo. ===== */
@@ -399,18 +415,16 @@ html.pro footer{margin-top:clamp(48px,7vw,84px)}
         <a class="btn line" href="pick.html">See this month's pick</a>
       </div>
     </div>
-    <div class="arch"><div class="frame"><img src="img/selfie.jpg" alt="Meg and Kaitlyn"></div></div>
+    <div class="arch"><div class="frame"><img src="img/mirror.jpg" alt="Meg and Kaitlyn in a hallway mirror" style="object-position:50% 55%"></div></div>
   </div>
   <div class="road x" aria-hidden="true"><img src="dec/car.webp" alt=""></div>
 </header>
 
 <section class="sec" id="taste">
   <div class="wrap">
-    <div class="tz" id="tz">
-      <article class="tp" id="tp-meg"></article>
-      <article class="tp" id="tp-kait"></article>
-    </div>
-    <p class="tz-note" id="tzNote">Stats from Fable.</p>
+    <div class="fz" id="fz-meg"></div>
+    <div class="fz" id="fz-kait"></div>
+    <p class="tz-note" id="tzNote">Stats from our Fable profiles.</p>
   </div>
 </section>
 
@@ -499,48 +513,59 @@ html.pro footer{margin-top:clamp(48px,7vw,84px)}
 </script>
 <script>
 (function(){
-  var FALLBACK={year:2026,people:[
-    {key:'meg',name:'Meg',url:'https://fable.co/fabler/megan-smith-474418166728',books:26,goal:30,avg:4.2,bestStreak:4,
-     genres:[{name:'Literary Fiction',count:7},{name:'Biography',count:5},{name:'Romance',count:5},{name:'Historical Fiction',count:4},{name:'LGBTQ+',count:3}],authors:[],
-     fiveStars:[{title:'Near to the Wild Heart'},{title:'Intermezzo'},{title:'All About Love'},{title:'Famesick'}],
-     months:[5,4,5,1,2,0,3,2,2,1,0,1].map(function(c,i){return{month:'janfebmaraprmayjunjulaugsepoctnovdec'.substr(i*3,3),count:c}})},
-    {key:'kait',name:'Kaitlyn',url:'https://fable.co/fabler/kait-182618409330',books:45,goal:30,avg:3.8,bestStreak:45,
-     genres:[{name:'Literary Fiction',count:20},{name:'Romance',count:14},{name:'Classics',count:7},{name:'Horror',count:7},{name:'LGBTQ+',count:7}],authors:[{name:'Clarice Lispector',count:3},{name:'Elena Ferrante',count:2}],
-     fiveStars:[],months:[]}
-  ]};
+  var FALLBACK={"year":2026,"people":[{"key":"meg","name":"Meg","url":"https://fable.co/fabler/megan-smith-474418166728","pic":"https://img.fablecdn.net/images/cdn.fable.co/profile_pics/6862eeb3-63d8-4e73-94ab-a49ebf66a08f.jpg","year":2026,"books":26,"goal":30,"avg":4.2,"bestStreak":4,"months":[{"month":"jan","count":5},{"month":"feb","count":4},{"month":"mar","count":5},{"month":"apr","count":1},{"month":"may","count":2},{"month":"jun","count":0},{"month":"jul","count":3},{"month":"aug","count":2},{"month":"sep","count":2},{"month":"oct","count":1},{"month":"nov","count":0},{"month":"dec","count":1}],"allGenres":[{"name":"Romance","count":45},{"name":"Fantasy","count":16},{"name":"Literary Fiction","count":13},{"name":"Young Adult","count":12},{"name":"Historical Fiction","count":8}],"allTotal":103,"topRated":[{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9781538777015.jpg?w=600","title":"Never Say Die","author":"Ke Huy Quan"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780525426059.jpg?w=600","title":"Everything Is Tuberculosis: The History and Persistence of Our Deadliest Infection","author":"John Green"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780008355371.jpg?w=600","title":"Cher","author":"Cher"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9781460713051.jpg?w=600","title":"Famesick","author":"Lena Dunham"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/0811211401.jpg?w=600","title":"Near to the Wild Heart","author":"Clarice Lispector"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780063037328.jpg?w=600","title":"Finding Me","author":"Viola Davis"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780060959470.jpg?w=600","title":"All About Love: New Visions","author":"bell hooks"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780374602635.jpg?w=600","title":"Intermezzo","author":"Sally Rooney"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9781738772018.jpg?w=600","title":"GIRL MESS: a Katabasis in verse","author":"Kim Rashidi"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/cThbiBSZ22.jpg?w=600","title":"I'm Glad My Mom Died","author":"jennette mccurdy"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9781941360415.jpg?w=600","title":"Carmilla","author":"Joseph Sheridan Le Fanu"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9781761385995.jpg?w=600","title":"Reservoir Bitches","author":"Dahlia de la Cerda"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780802165176.jpg?w=600","title":"Heart the Lover","author":"Lily King"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780857309068.jpg?w=600","title":"Heap Earth Upon It","author":"Chloe Michelle Howarth"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9781668034361.jpg?w=600","title":"The Safekeep","author":"Yael van der Wouden"}]},{"key":"kait","name":"Kaitlyn","url":"https://fable.co/fabler/kait-182618409330","pic":"https://img.fablecdn.net/images/cdn.fable.co/profile_pics/4bffbfad-039b-43ab-ad3e-d74d9a45983f.jpg","year":2026,"books":45,"goal":30,"avg":3.8,"bestStreak":45,"months":[{"month":"jan","count":5},{"month":"feb","count":5},{"month":"mar","count":4},{"month":"apr","count":2},{"month":"may","count":8},{"month":"jun","count":6},{"month":"jul","count":4},{"month":"aug","count":3},{"month":"sep","count":1},{"month":"oct","count":4},{"month":"nov","count":2},{"month":"dec","count":1}],"allGenres":[{"name":"Romance","count":105},{"name":"Fantasy","count":45},{"name":"Literary Fiction","count":43},{"name":"Young Adult","count":23},{"name":"Classics","count":13}],"allTotal":184,"topRated":[{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780593804148.jpg?w=600","title":"One Day, Everyone Will Have Always Been Against This","author":"Omar El Akkad"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780811230674.jpg?w=600","title":"An Apprenticeship or The Book of Pleasures","author":"Clarice Lispector"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780811237536.jpg?w=600","title":"The Hour Of The Star","author":"Clarice Lispector"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780804152976.jpg?w=600","title":"Perfume","author":"Patrick Suskind"},{"rating":5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780811220699.jpg?w=600","title":"The Passion According to G.H.","author":"Clarice Lispector"},{"rating":4.5,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9781609450298.jpg?w=600","title":"The Days of Abandonment","author":"Elena Ferrante"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9781941360415.jpg?w=600","title":"Carmilla","author":"Joseph Sheridan Le Fanu"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780063356603.jpg?w=600","title":"Margo's Got Money Troubles","author":"Rufi Thorpe"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780062968807.jpg?w=600","title":"Everything I Know About Love","author":"Dolly Alderton"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780316485357.jpg?w=600","title":"Little Weirds","author":"Jenny Slate"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780547544403.jpg?w=600","title":"A Room Of One's Own","author":"Virginia Woolf"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780802165183.jpg?w=600","title":"Heart the Lover","author":"Lily King"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780316573788.jpg?w=600","title":"The Knight and the Moth","author":"Rachel Gillig"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9780593129333.jpg?w=600","title":"Famesick","author":"Lena Dunham"},{"rating":4,"image":"https://img.fablecdn.net/images/cdn.fable.co/covers/9781250817877.jpg?w=600","title":"My Body","author":"Emily Ratajkowski"}]}]};
+  var COLORS=['#F7B8C6','#F6D44A','#F08A5D','#A8CF8E','#C3B1F0'];
   function esc(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  function card(p,year){
-    var h='<span class="yr">In '+year+'</span><h2>'+esc(p.name)+'</h2>';
+  function poss(n){return n+"'s"}
+  function donut(gs){
+    var tot=gs.reduce(function(s,g){return s+g.count},0)||1, r=70, C=2*Math.PI*r, off=0, gap=gs.length>1?3:0;
+    var arcs=gs.map(function(g,i){var len=g.count/tot*C, a='<circle cx="95" cy="95" r="70" fill="none" stroke="'+COLORS[i%5]+'" stroke-width="30" stroke-dasharray="'+Math.max(len-gap,0.5)+' '+C+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 95 95)"/>';off+=len;return a}).join('');
+    return '<svg viewBox="0 0 190 190" role="img" aria-label="Genre breakdown">'+arcs+'</svg>';
+  }
+  function books(p){
+    return (p.topRated||[]).map(function(b){
+      var r=(Math.round(b.rating*10)/10).toFixed(1);
+      return '<figure class="bk"><div class="cv"><img src="'+esc(b.image)+'" alt="'+esc(b.title)+'" loading="lazy" onerror="this.style.visibility=\'hidden\'"><span class="pill">'+(p.pic?'<img src="'+esc(p.pic)+'" alt="">':'')+r+'</span></div><figcaption><b>'+esc(b.title)+'</b>'+(b.author?'<span>'+esc(b.author)+'</span>':'')+'</figcaption></figure>';
+    }).join('');
+  }
+  function block(p,year){
+    var h='';
+    if(p.topRated&&p.topRated.length){
+      h+='<article class="fc"><div class="fc-top"><div><span class="fc-k">'+esc(poss(p.name))+'</span><h2>Top Rated Books</h2></div><div class="fc-arrows"><button type="button" data-dir="-1" aria-label="Previous books">&#8592;</button><button type="button" data-dir="1" aria-label="More books">&#8594;</button></div></div><div class="car" tabindex="0" aria-label="'+esc(poss(p.name))+' top rated books">'+books(p)+'</div></article>';
+    }
+    h+='<div class="fz-row">';
+    var gs=p.allGenres||[];
+    if(gs.length){
+      h+='<article class="fc"><div class="fc-top"><div><span class="fc-k">Most read</span><h3>Genres</h3></div></div><div class="dn">'+donut(gs)+'<ul>'+gs.map(function(g,i){return '<li><i style="background:'+COLORS[i%5]+'"></i><span>'+esc(g.name)+'</span><b>'+g.count+'</b></li>'}).join('')+'</ul></div><p class="fc-foot">All time on Fable'+(p.allTotal?', '+p.allTotal+' books finished':'')+'</p></article>';
+    }
     var pct=p.goal?Math.min(100,Math.round(p.books/p.goal*100)):0;
-    h+='<div class="tp-goal"><p><b>'+p.books+'</b> books read'+(p.goal?(p.books>=p.goal?', past a '+p.goal+' book goal':' of a '+p.goal+' book goal'):'')+'</p>'+(p.goal?'<div class="tp-track" role="img" aria-label="'+pct+'% of reading goal"><i style="width:'+pct+'%"></i></div>':'')+'</div>';
-    var facts=[];
-    if(p.avg)facts.push('Average rating '+(Math.round(p.avg*10)/10)+' of 5');
-    if(p.bestStreak>1)facts.push('Longest reading streak '+p.bestStreak+' days');
-    if(facts.length)h+='<p class="tp-facts">'+facts.map(function(f){return '<span>'+f+'</span>'}).join('')+'</p>';
+    h+='<article class="fc"><div class="fc-top"><div><span class="fc-k">In '+year+'</span><h3>Reading Goal</h3></div></div><div class="gl"><strong>'+p.books+'</strong><span>'+(p.goal?(p.books>=p.goal?'books, past a '+p.goal+' book goal':'of '+p.goal+' books'):'books read')+'</span></div>'+(p.goal?'<div class="gtrack" role="img" aria-label="'+pct+'% of reading goal"><i style="width:'+pct+'%"></i></div>':'');
     if(p.months&&p.months.length){
       var mx=Math.max.apply(null,p.months.map(function(m){return m.count}).concat([1]));
-      h+='<p class="tp-k">Books by month</p><div class="tp-months" role="img" aria-label="Books finished each month">'+p.months.map(function(m){return '<div title="'+esc(m.month)+': '+m.count+'"><i style="height:'+Math.round(m.count/mx*70)+'px"></i><span>'+esc(m.month.charAt(0))+'</span></div>'}).join('')+'</div>';
+      h+='<div class="mo" role="img" aria-label="Books finished each month">'+p.months.map(function(m){return '<div title="'+esc(m.month)+': '+m.count+'"><i style="height:'+Math.round(m.count/mx*56)+'px"></i><span>'+esc(m.month.charAt(0))+'</span></div>'}).join('')+'</div>';
     }
-    if(p.genres&&p.genres.length){
-      var gx=Math.max.apply(null,p.genres.map(function(g){return g.count}));
-      h+='<p class="tp-k">Top genres</p><ul class="tp-bars">'+p.genres.map(function(g){return '<li><span>'+esc(g.name)+'</span><span class="bar"><i style="width:'+Math.round(g.count/gx*100)+'%"></i></span><span class="c">'+g.count+'</span></li>'}).join('')+'</ul>';
-    }
-    var au=(p.authors||[]).filter(function(a){return a.count>1});
-    if(au.length)h+='<p class="tp-k">Most-read authors</p><ul class="tp-auth">'+au.map(function(a){return '<li>'+esc(a.name)+' <span>'+a.count+' books</span></li>'}).join('')+'</ul>';
-    var fs=(p.fiveStars||[]).slice(0,8);
-    if(fs.length){
-      h+='<p class="tp-k">Five stars from '+esc(p.name)+'</p><div class="tp-covers">'+fs.map(function(b){return '<figure>'+(b.image?'<img src="'+esc(b.image)+'" alt="'+esc(b.title)+'" loading="lazy" onerror="this.style.visibility=\'hidden\'">':'')+'<figcaption>'+esc(b.title)+'</figcaption></figure>'}).join('')+'</div>';
-    }
-    h+='<a class="tp-go" href="'+esc(p.url)+'" target="_blank" rel="noopener">Follow '+esc(p.name)+' on Fable &#8594;</a>';
+    var f=[];
+    if(p.avg)f.push('<div><b>'+(Math.round(p.avg*10)/10).toFixed(1)+'</b><span>average rating</span></div>');
+    if(p.bestStreak>1)f.push('<div><b>'+p.bestStreak+'</b><span>day reading streak</span></div>');
+    if(f.length)h+='<div class="gf">'+f.join('')+'</div>';
+    h+='</article></div>';
+    h+='<a class="fz-go" href="'+esc(p.url)+'" target="_blank" rel="noopener">Follow '+esc(p.name)+' on Fable &#8594;</a>';
     return h;
   }
+  function wire(el){
+    var car=el.querySelector('.car'); if(!car)return;
+    var btns=el.querySelectorAll('.fc-arrows button');
+    function upd(){btns[0].disabled=car.scrollLeft<4;btns[1].disabled=car.scrollLeft+car.clientWidth>=car.scrollWidth-4}
+    btns.forEach(function(b){b.addEventListener('click',function(){car.scrollBy({left:Number(b.dataset.dir)*car.clientWidth*.8,behavior:'smooth'})})});
+    car.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); upd();
+  }
   function render(d,live){
-    d.people.forEach(function(p){var el=document.getElementById('tp-'+p.key);if(el)el.innerHTML=card(p,d.year)});
+    d.people.forEach(function(p){var el=document.getElementById('fz-'+p.key);if(el){el.innerHTML=block(p,d.year);wire(el)}});
     var n=document.getElementById('tzNote');
     if(n)n.textContent=live?'Live from our Fable profiles. Updated '+new Date(d.updated).toLocaleDateString([], {month:'long',day:'numeric'})+'.':'Stats from our Fable profiles.';
   }
   render(FALLBACK,false);
-  fetch('/api/taste').then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.people)render(d,true)}).catch(function(){});
+  fetch('/api/taste').then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.people&&d.people[0]&&d.people[0].topRated)render(d,true)}).catch(function(){});
 })();
 </script>
 </body>
