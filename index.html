@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="xmas">
+<html lang="en" class="xmas pro">
 <head>
 <meta name="facebook-domain-verification" content="z5t569vv2o3gr0o2fuw02phjanj54w" />
 <script src="/pixel.js"></script>
@@ -254,6 +254,37 @@ html:not(.xmas) .join .art .plain{display:block;font-family:var(--display);font-
 .team img.rd{height:62px;margin-left:-6px}
 @keyframes fly{from{transform:translateX(-110%)}to{transform:translateX(100vw)}}
 @media (prefers-reduced-motion:reduce){.ticker .row,.garland img,.road img,.team,.tile .orn{animation:none}.rise{opacity:1;transform:none;transition:none}}
+</style>
+<style id="pro">
+/* ===== Editorial pass (Dec 2026): calmer surfaces, dashed rules, one type rhythm. Remove "pro" from <html> to undo. ===== */
+html.pro body{background-image:none;background-color:#FCF5F3}
+html.pro .garland,html.pro .top{background-color:var(--stripe-a);background-image:repeating-linear-gradient(90deg,var(--stripe-a) 0 18px,var(--stripe-b) 18px 36px)}
+html.pro .top{margin-top:0;border-bottom:1px solid rgba(42,20,18,.12)}
+html.pro.xmas .how{background:none}
+html.pro .sec{padding:clamp(48px,7vw,84px) 0 0}
+html.pro .sec > .wrap{border-top:1px dashed rgba(42,20,18,.4);padding-top:clamp(40px,6vw,64px)}
+html.pro #pick > .wrap{border-top:0}
+html.pro .head{flex-direction:column;align-items:center;text-align:center;gap:10px}
+html.pro .head h2{font-size:clamp(2.1rem,4.4vw,3.1rem)}
+html.pro .head p{max-width:36em}
+html.pro .lab,html.pro .who .big small{font-style:italic;text-transform:uppercase;letter-spacing:.1em;font-size:.74rem;font-weight:600}
+html.pro .ticker{border-top:1px solid rgba(42,20,18,.12);border-bottom:1px solid rgba(42,20,18,.12);background:#FCF5F3}
+html.pro .ticker .row{padding:12px 0;animation-duration:60s}
+html.pro .ticker span{font-family:var(--text);font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);padding:0 26px}
+html.pro .ticker span.dot{color:var(--red);font-size:.6rem}
+html.pro .tile,html.pro.xmas .t-fable,html.pro .t-vote,html.pro .t-meet{background:#fff;color:var(--ink);border:1px solid rgba(42,20,18,.14);border-radius:12px;box-shadow:none}
+html.pro .tile .lab,html.pro.xmas .t-fable .lab,html.pro .t-vote .lab{color:var(--red)}
+html.pro .tile h3{color:var(--red)}
+html.pro .tile:hover{transform:none;border-color:var(--red)}
+html.pro .tile .go{color:var(--ink)}
+html.pro .cc,html.pro .cc.dark{background:#fff;color:var(--ink);border:1px solid rgba(42,20,18,.14);border-radius:12px}
+html.pro .cc.dark .lab{color:var(--red)}
+html.pro .cc.dark .btn.pink{background:var(--red);color:var(--cream)}
+html.pro .cc h3{color:var(--red)}
+html.pro .join{border-radius:12px}
+html.pro .who .selfie{border-radius:12px}
+html.pro #join{margin-top:clamp(48px,7vw,84px)}
+html.pro footer{margin-top:clamp(48px,7vw,84px)}
 </style>
 </head>
 <body>
