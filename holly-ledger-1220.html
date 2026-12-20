@@ -43,16 +43,26 @@ h1{font-family:'Shrikhand',Georgia,serif;font-weight:400;color:var(--red);font-s
 <body>
 <div class="wrap">
   <h1>Holiday dinner party list</h1>
-  <p class="sub">Saturday, January 2, 6 to 9 PM. Hosts only, don't share this link. Tap "Text address" to send someone the address, then mark them as texted.</p>
+  <p class="sub">Saturday, January 2, 6 to 9 PM. Hosts only, don't share this link. Tap "Send welcome text" when someone signs up, then mark them as texted. Send the address the day before.</p>
   <div class="stats">
     <div class="stat"><b id="sIn">0</b><span>signed up</span></div>
     <div class="stat"><b id="sLeft">0</b><span>spots left</span></div>
     <div class="stat"><b id="sTexted">0</b><span>texted the address</span></div>
   </div>
   <div class="addr">
-    <label for="addr">Address to text (saved on this phone only)</label>
+    <label for="area">General area for the welcome text (saved on this phone only)</label>
+    <input id="area" type="text" placeholder="e.g. Fort Lauderdale" style="width:100%;font:inherit;border:1.5px solid var(--blush);border-radius:10px;padding:10px;background:var(--cream)">
+    <p>Goes in the welcome text so people know roughly where it is. The exact address goes out the day before.</p>
+  </div>
+  <div class="addr">
+    <label for="addr">Address to text the day before (saved on this phone only)</label>
     <textarea id="addr" placeholder="Paste Joey's address here once"></textarea>
     <p>It's only stored in this browser, never on the website. The "Text address" buttons put it in the message for you.</p>
+  </div>
+  <div class="addr">
+    <label for="hosts">Host phone numbers for alerts (saved on this phone only)</label>
+    <input id="hosts" type="text" inputmode="tel" placeholder="Meg, Kaitlyn and Joey's numbers, separated by commas" style="width:100%;font:inherit;border:1.5px solid var(--blush);border-radius:10px;padding:10px;background:var(--cream)">
+    <p>Enter these once. The "Alert hosts" button opens a group text to everyone listed here with that person's details.</p>
   </div>
   <div id="list"><p class="empty">Loading...</p></div>
 </div>
@@ -63,15 +73,45 @@ var ADDR_LS='wr-holiday-addr';
 var addr=document.getElementById('addr');
 try{addr.value=localStorage.getItem(ADDR_LS)||''}catch(e){}
 addr.addEventListener('input',function(){try{localStorage.setItem(ADDR_LS,addr.value)}catch(e){} render()});
+var HOSTS_LS='wr-holiday-hosts';
+var hosts=document.getElementById('hosts');
+try{hosts.value=localStorage.getItem(HOSTS_LS)||''}catch(e){}
+hosts.addEventListener('input',function(){try{localStorage.setItem(HOSTS_LS,hosts.value)}catch(e){} render()});
+function hostNums(){
+  return hosts.value.split(/[,;\n]/).map(function(x){var d=x.replace(/\D/g,''); if(d.length===10) d='1'+d; return d.length>=11?'+'+d:''}).filter(Boolean);
+}
+function alertLink(s){
+  var nums=hostNums(); if(!nums.length) return '';
+  var msg='New holiday party sign-up: '+s.name+', '+s.phone+(s.book?', bringing '+s.book:'')+'. '+DATA.left+' of 20 spots left. Who\'s sending them the Partiful invite?';
+  var ios=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+  return ios ? 'sms:/open?addresses='+nums.join(',')+'&body='+encodeURIComponent(msg)
+             : 'sms:'+nums.join(',')+'?body='+encodeURIComponent(msg);
+}
 var DATA=null;
 function esc(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function first(n){return (String(n||'').trim().split(/\s+/)[0])||'there'}
 function askKey(msg){var k=window.prompt(msg||'Host passcode'); if(!k) return false; KEY=k.trim(); try{localStorage.setItem('wr-host-key',KEY)}catch(e){} return true}
-function smsLink(s){
+var AREA_LS='wr-holiday-area';
+var area=document.getElementById('area');
+try{area.value=localStorage.getItem(AREA_LS)||''}catch(e){}
+area.addEventListener('input',function(){try{localStorage.setItem(AREA_LS,area.value)}catch(e){} render()});
+function smsTo(s,msg){
   var digits=s.phone.replace(/\D/g,''); if(digits.length===10) digits='1'+digits;
-  var a=addr.value.trim();
-  var msg='Hi '+first(s.name)+'! It\'s Meg from WellRed. You\'re on the list for the holiday dinner party on Saturday, January 2, 6 to 9 PM.'+(a?' The address is '+a+'.':' The address is ')+' Don\'t forget your kids\' book! Can\'t wait to see you.';
   return 'sms:+'+digits+'?&body='+encodeURIComponent(msg);
+}
+var PARTIFUL='https://partiful.com/e/eNhdjCI7diirN2DLOEfL';
+function welcomeLink(s){
+  var ar=area.value.trim();
+  var msg='Hi '+first(s.name)+'! It\'s Meg from WellRed. Your spot for the holiday dinner party is saved, and we\'re so excited to celebrate with you!\n\n'+
+    'It\'s Saturday, January 2, 6 to 9 PM, at a member\'s place'+(ar?' in '+ar:'')+'.\n\n'+
+    'Here\'s the Partiful invite. Tap "Get on the list" and answer the quick questions so we can plan food and drinks. We\'ll send updates there, including the address the day before: '+PARTIFUL+'\n\n'+
+    'And don\'t forget to bring a new kids\' book!';
+  return smsTo(s,msg);
+}
+function smsLink(s){
+  var a=addr.value.trim();
+  var msg='Hi '+first(s.name)+'! The WellRed holiday dinner party is tomorrow, 6 to 9 PM.'+(a?' The address is '+a+'.':' The address is ')+' Don\'t forget your kids\' book. See you there!';
+  return smsTo(s,msg);
 }
 function card(s){
   var c='card'+(s.textedAt?' texted':'')+(s.removed?' removed':'');
@@ -81,7 +121,10 @@ function card(s){
   if(s.note) h+='<div class="note">'+esc(s.note)+'</div>';
   h+='<div class="acts">';
   if(!s.removed){
-    h+='<a class="btn" href="'+smsLink(s)+'">Text address</a>';
+    h+='<a class="btn" href="'+welcomeLink(s)+'">Send welcome text</a>';
+    h+='<a class="btn ghost" href="'+smsLink(s)+'">Text address (day before)</a>';
+    var al=alertLink(s);
+    h+=al?'<a class="btn ghost" href="'+al+'">Alert hosts</a>':'<button class="btn ghost" onclick="hosts.focus()">Alert hosts</button>';
     h+='<button class="btn '+(s.textedAt?'green':'ghost')+'" onclick="act(\'texted\',\''+s.id+'\',{texted:'+(!s.textedAt)+'})">'+(s.textedAt?'Texted &#10003;':'Mark as texted')+'</button>';
     h+='<button class="btn ghost" onclick="noteFor(\''+s.id+'\')">Note</button>';
     h+='<button class="btn ghost" onclick="if(confirm(\'Take '+esc(first(s.name))+' off the list? Their spot opens back up.\'))act(\'remove\',\''+s.id+'\')">Remove</button>';
