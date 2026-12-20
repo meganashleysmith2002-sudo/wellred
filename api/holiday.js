@@ -5,11 +5,12 @@
 // GET  /api/holiday                                               -> {left, cap, closed}
 // GET  /api/holiday?key=PASSCODE                                  -> {spots, cap, left, reserved}
 // POST /api/holiday {action:'texted'|'remove'|'restore'|'note', key, id, ...}
-// Storage: the site's Upstash Redis. Host passcode is the Vercel env var HOST_KEY.
+// Storage: the site's Upstash Redis. Host passcode is the Vercel env var HOLIDAY_KEY
+// (its own password for this list); falls back to HOST_KEY until HOLIDAY_KEY is set.
 import { send } from './_mail.js';
 
 const KEY = 'wellred:event:2026-12-20:holiday';
-const SECRET = process.env.HOST_KEY || '';
+const SECRET = process.env.HOLIDAY_KEY || process.env.HOST_KEY || '';
 const CAP = 20;
 // Meg and Kaitlyn's own seats, counted as taken.
 const RESERVED = 2;
