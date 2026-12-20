@@ -10,6 +10,7 @@
 import { send } from './_mail.js';
 
 const KEY = 'wellred:event:2026-12-20:holiday';
+const SETTINGS_KEY = KEY + ':settings';
 const SECRET = process.env.HOLIDAY_KEY || process.env.HOST_KEY || '';
 const CAP = 20;
 // Meg and Kaitlyn's own seats, counted as taken.
@@ -110,7 +111,10 @@ export default async function handler(req, res) {
     const spots = await load();
     const left = Math.max(0, CAP - RESERVED - spots.filter(active).length);
     if (SECRET && (req.query.key || '') === SECRET) {
-      return res.status(200).json({ spots, cap: CAP, left, reserved: RESERVED });
+      const st = await call(['GET', SETTINGS_KEY]);
+      let settings = {};
+      try { settings = JSON.parse(st.result || '{}') || {}; } catch (e) {}
+      return res.status(200).json({ spots, cap: CAP, left, reserved: RESERVED, settings });
     }
     return res.status(200).json({ left, cap: CAP, closed: now >= CLOSES });
   }
@@ -153,6 +157,16 @@ export default async function handler(req, res) {
   }
 
   if (!SECRET || body.key !== SECRET) return res.status(403).json({ error: 'nope' });
+  if (body.action === 'settings') {
+    // Host-only details (area, address, host phone numbers). Never public: only returned with the passcode.
+    const settings = {
+      area: String(body.area || '').trim().slice(0, 200),
+      address: String(body.address || '').trim().slice(0, 300),
+      hosts: String(body.hosts || '').trim().slice(0, 200),
+    };
+    await call(['SET', SETTINGS_KEY, JSON.stringify(settings)]);
+    return res.status(200).json({ ok: true, settings });
+  }
   const spots = await load();
   const s = spots.find((x) => x.id === body.id);
   if (!s) return res.status(404).json({ error: 'not found' });
