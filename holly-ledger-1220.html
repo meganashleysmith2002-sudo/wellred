@@ -82,7 +82,8 @@ function hostNums(){
 }
 function alertLink(s){
   var nums=hostNums(); if(!nums.length) return '';
-  var msg='New holiday party sign-up: '+s.name+', '+s.phone+(s.book?', bringing '+s.book:'')+'. '+DATA.left+' of 20 spots left. Who\'s sending them the Partiful invite?';
+  var on=DATA.spots.filter(function(x){return !x.removed}); var pos=on.indexOf(s)+1+(DATA.reserved||2);
+  var msg='New holiday sign-up: '+s.name+', #'+pos+' of '+DATA.cap+'.';
   var ios=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
   return ios ? 'sms:/open?addresses='+nums.join(',')+'&body='+encodeURIComponent(msg)
              : 'sms:'+nums.join(',')+'?body='+encodeURIComponent(msg);
