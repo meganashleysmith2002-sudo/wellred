@@ -37,6 +37,12 @@ h1{font-family:'Shrikhand',Georgia,serif;font-weight:400;color:var(--red);font-s
 .btn.ghost{background:transparent;color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
 .btn.green{background:var(--green)}
 .empty{background:#fff;border-radius:12px;padding:18px;color:var(--ink-soft)}
+.tplbox,.edit{background:#fff;border-radius:12px;padding:12px 16px;margin:0 0 18px}
+.edit{margin-top:22px}
+summary{cursor:pointer;font-weight:600;color:var(--red)}
+.tlab{font-size:.8rem;font-weight:600;color:var(--ink-soft);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.06em}
+.tplbox pre{white-space:pre-wrap;font:inherit;font-size:.92rem;background:var(--blush-2);border-radius:10px;padding:10px 12px}
+.edit .addr{padding:10px 0 0;margin:0}
 .sec{font-weight:600;color:var(--ink-soft);margin:22px 0 8px;font-size:.9rem;text-transform:uppercase;letter-spacing:.08em}
 </style>
 </head>
@@ -47,8 +53,17 @@ h1{font-family:'Shrikhand',Georgia,serif;font-weight:400;color:var(--red);font-s
   <div class="stats">
     <div class="stat"><b id="sIn">0</b><span>signed up</span></div>
     <div class="stat"><b id="sLeft">0</b><span>spots left</span></div>
-    <div class="stat"><b id="sTexted">0</b><span>texted the address</span></div>
+    <div class="stat"><b id="sTexted">0</b><span>texted</span></div>
   </div>
+  <details class="tplbox" open>
+    <summary>What the texts say</summary>
+    <p class="tlab">Welcome text (send when someone signs up)</p><pre id="tWelcome"></pre>
+    <p class="tlab">Address text (send January 1)</p><pre id="tAddr"></pre>
+    <p class="tlab">Alert hosts (group text to Meg, Kaitlyn and Joey)</p><pre id="tAlert"></pre>
+  </details>
+  <div id="list"><p class="empty">Loading...</p></div>
+  <details class="edit">
+    <summary>Edit details (area, address, host numbers)</summary>
   <div class="addr">
     <label for="area">General area for the welcome text</label>
     <input id="area" type="text" placeholder="e.g. right by NSU (3301 College Ave, Davie)" style="width:100%;font:inherit;border:1.5px solid var(--blush);border-radius:10px;padding:10px;background:var(--cream)">
@@ -64,7 +79,7 @@ h1{font-family:'Shrikhand',Georgia,serif;font-weight:400;color:var(--red);font-s
     <input id="hosts" type="text" inputmode="tel" placeholder="Meg, Kaitlyn and Joey's numbers, separated by commas" style="width:100%;font:inherit;border:1.5px solid var(--blush);border-radius:10px;padding:10px;background:var(--cream)">
     <p>Saved for all hosts. The "Alert hosts" button opens a group text to everyone listed here with that person's details.</p>
   </div>
-  <div id="list"><p class="empty">Loading...</p></div>
+  </details>
 </div>
 <script>
 var API='/api/holiday';
@@ -80,10 +95,14 @@ hosts.addEventListener('input',function(){try{localStorage.setItem(HOSTS_LS,host
 function hostNums(){
   return hosts.value.split(/[,;\n]/).map(function(x){var d=x.replace(/\D/g,''); if(d.length===10) d='1'+d; return d.length>=11?'+'+d:''}).filter(Boolean);
 }
+function alertMsg(s){
+  var on=DATA.spots.filter(function(x){return !x.removed}); var i=on.indexOf(s);
+  var pos=(i<0?on.length:i)+1+(DATA.reserved||2);
+  return 'New holiday sign-up: '+s.name+', #'+pos+' of '+DATA.cap+'.';
+}
 function alertLink(s){
   var nums=hostNums(); if(!nums.length) return '';
-  var on=DATA.spots.filter(function(x){return !x.removed}); var pos=on.indexOf(s)+1+(DATA.reserved||2);
-  var msg='New holiday sign-up: '+s.name+', #'+pos+' of '+DATA.cap+'.';
+  var msg=alertMsg(s);
   var ios=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
   return ios ? 'sms:/open?addresses='+nums.join(',')+'&body='+encodeURIComponent(msg)
              : 'sms:'+nums.join(',')+'?body='+encodeURIComponent(msg);
@@ -110,23 +129,26 @@ var area=document.getElementById('area');
 try{area.value=localStorage.getItem(AREA_LS)||''}catch(e){}
 area.addEventListener('input',function(){try{localStorage.setItem(AREA_LS,area.value)}catch(e){} saveSettings(); render()});
 function smsTo(s,msg){
+  if(!s.phone) return '';
   var digits=s.phone.replace(/\D/g,''); if(digits.length===10) digits='1'+digits;
   return 'sms:+'+digits+'?&body='+encodeURIComponent(msg);
 }
 var PARTIFUL='https://partiful.com/e/eNhdjCI7diirN2DLOEfL';
-function welcomeLink(s){
+function welcomeMsg(s){
   var ar=area.value.trim();
   var msg='Hi '+first(s.name)+'! It\'s Meg from WellRed. Your spot for the holiday dinner party is saved, and we\'re so excited to celebrate with you!\n\n'+
-    'It\'s Saturday, January 2, 6 to 9 PM, at Joey\'s place (she\'s one of our members)'+(ar?' '+ar+'. That\'s not the exact spot, just so you know the area. We\'ll text you the address the day before.':'.')+'\n\n'+
+    'It\'s Saturday, January 2, 6 to 9 PM, at Joey\'s place (she\'s one of our members)'+(ar?' '+ar+'. That\'s not the exact spot, just so you know the area.':'.')+'\n\n'+
     'Here\'s the Partiful invite. Tap "Get on the list" and answer the quick questions so we can plan food and drinks. We\'ll send updates there, including the address the day before: '+PARTIFUL+'\n\n'+
     'And don\'t forget to bring a new kids\' book!';
-  return smsTo(s,msg);
+  return msg;
 }
-function smsLink(s){
+function welcomeLink(s){return smsTo(s,welcomeMsg(s))}
+function addrMsg(s){
   var a=addr.value.trim();
   var msg='Hi '+first(s.name)+'! The WellRed holiday dinner party is tomorrow, 6 to 9 PM.'+(a?' The address is '+a+'.':' The address is ')+' Don\'t forget your kids\' book. See you there!';
-  return smsTo(s,msg);
+  return msg;
 }
+function smsLink(s){return smsTo(s,addrMsg(s))}
 function card(s){
   var c='card'+(s.textedAt?' texted':'')+(s.removed?' removed':'');
   var h='<div class="'+c+'"><div class="top"><div class="name">'+esc(s.name)+'</div><div class="when">'+new Date(s.t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'</div></div>';
@@ -147,7 +169,14 @@ function card(s){
   }
   return h+'</div></div>';
 }
+function renderTemplates(){
+  var ex={name:'[Name]',phone:''};
+  document.getElementById('tWelcome').textContent=welcomeMsg(ex);
+  document.getElementById('tAddr').textContent=addrMsg(ex);
+  if(DATA) document.getElementById('tAlert').textContent=alertMsg({name:'[name]'}).replace(/#\d+/,'#[spot]');
+}
 function render(){
+  renderTemplates();
   if(!DATA) return;
   var on=DATA.spots.filter(function(s){return !s.removed}), off=DATA.spots.filter(function(s){return s.removed});
   document.getElementById('sIn').textContent=on.length;
