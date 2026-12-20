@@ -50,19 +50,19 @@ h1{font-family:'Shrikhand',Georgia,serif;font-weight:400;color:var(--red);font-s
     <div class="stat"><b id="sTexted">0</b><span>texted the address</span></div>
   </div>
   <div class="addr">
-    <label for="area">General area for the welcome text (saved on this phone only)</label>
-    <input id="area" type="text" placeholder="e.g. Fort Lauderdale" style="width:100%;font:inherit;border:1.5px solid var(--blush);border-radius:10px;padding:10px;background:var(--cream)">
-    <p>Goes in the welcome text so people know roughly where it is. The exact address goes out the day before.</p>
+    <label for="area">General area for the welcome text</label>
+    <input id="area" type="text" placeholder="e.g. right by NSU (3301 College Ave, Davie)" style="width:100%;font:inherit;border:1.5px solid var(--blush);border-radius:10px;padding:10px;background:var(--cream)">
+    <p>Goes in the welcome text so people know roughly where it is. These boxes save for all hosts, behind the passcode.</p>
   </div>
   <div class="addr">
-    <label for="addr">Address to text the day before (saved on this phone only)</label>
+    <label for="addr">Address to text the day before</label>
     <textarea id="addr" placeholder="Paste Joey's address here once"></textarea>
-    <p>It's only stored in this browser, never on the website. The "Text address" buttons put it in the message for you.</p>
+    <p>Saved behind the host passcode, never shown on the public site. The day-before text puts it in the message for you.</p>
   </div>
   <div class="addr">
-    <label for="hosts">Host phone numbers for alerts (saved on this phone only)</label>
+    <label for="hosts">Host phone numbers for alerts</label>
     <input id="hosts" type="text" inputmode="tel" placeholder="Meg, Kaitlyn and Joey's numbers, separated by commas" style="width:100%;font:inherit;border:1.5px solid var(--blush);border-radius:10px;padding:10px;background:var(--cream)">
-    <p>Enter these once. The "Alert hosts" button opens a group text to everyone listed here with that person's details.</p>
+    <p>Saved for all hosts. The "Alert hosts" button opens a group text to everyone listed here with that person's details.</p>
   </div>
   <div id="list"><p class="empty">Loading...</p></div>
 </div>
@@ -72,11 +72,11 @@ var KEY=''; try{KEY=localStorage.getItem('wr-host-key')||''}catch(e){}
 var ADDR_LS='wr-holiday-addr';
 var addr=document.getElementById('addr');
 try{addr.value=localStorage.getItem(ADDR_LS)||''}catch(e){}
-addr.addEventListener('input',function(){try{localStorage.setItem(ADDR_LS,addr.value)}catch(e){} render()});
+addr.addEventListener('input',function(){try{localStorage.setItem(ADDR_LS,addr.value)}catch(e){} saveSettings(); render()});
 var HOSTS_LS='wr-holiday-hosts';
 var hosts=document.getElementById('hosts');
 try{hosts.value=localStorage.getItem(HOSTS_LS)||''}catch(e){}
-hosts.addEventListener('input',function(){try{localStorage.setItem(HOSTS_LS,hosts.value)}catch(e){} render()});
+hosts.addEventListener('input',function(){try{localStorage.setItem(HOSTS_LS,hosts.value)}catch(e){} saveSettings(); render()});
 function hostNums(){
   return hosts.value.split(/[,;\n]/).map(function(x){var d=x.replace(/\D/g,''); if(d.length===10) d='1'+d; return d.length>=11?'+'+d:''}).filter(Boolean);
 }
@@ -87,14 +87,27 @@ function alertLink(s){
   return ios ? 'sms:/open?addresses='+nums.join(',')+'&body='+encodeURIComponent(msg)
              : 'sms:'+nums.join(',')+'?body='+encodeURIComponent(msg);
 }
-var DATA=null;
+var DATA=null, SETTINGS_LOADED=false, saveT=null;
+function saveSettings(){
+  clearTimeout(saveT);
+  saveT=setTimeout(function(){
+    if(!KEY) return;
+    fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'settings',key:KEY,area:area.value,address:addr.value,hosts:hosts.value})});
+  },800);
+}
+function applySettings(st){
+  if(!st||SETTINGS_LOADED) return; SETTINGS_LOADED=true;
+  [[area,st.area,AREA_LS],[addr,st.address,ADDR_LS],[hosts,st.hosts,HOSTS_LS]].forEach(function(x){
+    if(x[1]&&document.activeElement!==x[0]){x[0].value=x[1]; try{localStorage.setItem(x[2],x[1])}catch(e){}}
+  });
+}
 function esc(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function first(n){return (String(n||'').trim().split(/\s+/)[0])||'there'}
 function askKey(msg){var k=window.prompt(msg||'Host passcode'); if(!k) return false; KEY=k.trim(); try{localStorage.setItem('wr-host-key',KEY)}catch(e){} return true}
 var AREA_LS='wr-holiday-area';
 var area=document.getElementById('area');
 try{area.value=localStorage.getItem(AREA_LS)||''}catch(e){}
-area.addEventListener('input',function(){try{localStorage.setItem(AREA_LS,area.value)}catch(e){} render()});
+area.addEventListener('input',function(){try{localStorage.setItem(AREA_LS,area.value)}catch(e){} saveSettings(); render()});
 function smsTo(s,msg){
   var digits=s.phone.replace(/\D/g,''); if(digits.length===10) digits='1'+digits;
   return 'sms:+'+digits+'?&body='+encodeURIComponent(msg);
@@ -103,7 +116,7 @@ var PARTIFUL='https://partiful.com/e/eNhdjCI7diirN2DLOEfL';
 function welcomeLink(s){
   var ar=area.value.trim();
   var msg='Hi '+first(s.name)+'! It\'s Meg from WellRed. Your spot for the holiday dinner party is saved, and we\'re so excited to celebrate with you!\n\n'+
-    'It\'s Saturday, January 2, 6 to 9 PM, at a member\'s place'+(ar?' in '+ar:'')+'.\n\n'+
+    'It\'s Saturday, January 2, 6 to 9 PM, at a member\'s place'+(ar?' '+ar+'. That\'s not the exact spot, just so you know the area. We\'ll text you the address the day before.':'.')+'\n\n'+
     'Here\'s the Partiful invite. Tap "Get on the list" and answer the quick questions so we can plan food and drinks. We\'ll send updates there, including the address the day before: '+PARTIFUL+'\n\n'+
     'And don\'t forget to bring a new kids\' book!';
   return smsTo(s,msg);
@@ -147,7 +160,7 @@ function load(){
   if(!KEY && !askKey()){document.getElementById('list').innerHTML='<p class="empty">Enter the host passcode to see the list. <button class="btn ghost" onclick="askKey()&&load()">Enter passcode</button></p>';return}
   fetch(API+'?key='+encodeURIComponent(KEY)+'&_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
     if(j&&j.error==='nope'||!j.spots){KEY='';try{localStorage.removeItem('wr-host-key')}catch(e){} document.getElementById('list').innerHTML='<p class="empty">That passcode didn\'t work. <button class="btn ghost" onclick="askKey()&&load()">Try again</button></p>';return}
-    DATA=j; render();
+    DATA=j; applySettings(j.settings); render();
   });
 }
 function act(action,id,extra){
