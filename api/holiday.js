@@ -15,7 +15,8 @@ const SECRET = process.env.HOLIDAY_KEY || process.env.HOST_KEY || '';
 const CAP = 20;
 // Meg and Kaitlyn's own seats, counted as taken.
 const RESERVED = 2;
-const CLOSES = Date.parse('2027-01-02T18:00:00-05:00');
+// Sign-ups closed Dec 21 2026: all 20 spots booked.
+const CLOSES = Date.parse('2026-12-21T17:00:00-05:00');
 
 async function pushAlert(title, message) {
   const topic = (process.env.NTFY_TOPIC || '').trim();
